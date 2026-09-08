@@ -104,14 +104,14 @@
   }
   label .en{ display:block; font-size:13px; font-weight:400; letter-spacing:0.3px; text-transform:none; opacity:0.85; margin-top:3px; }
 
-  input[type=text]{
+  input[type=text], input[type=tel], input[type=email]{
     display:block; width:100%; background:transparent; border:none;
     border-bottom:2px solid rgba(255,255,255,0.7);
     text-align:center; color:#fff; font-family:'Poppins',sans-serif;
     font-size:19px; font-weight:500; padding:10px 4px 12px;
   }
-  input[type=text]::placeholder{ color:rgba(255,255,255,0.6); }
-  input[type=text]:focus{ outline:none; border-bottom-color:#fff; }
+  input[type=text]::placeholder, input[type=tel]::placeholder, input[type=email]::placeholder{ color:rgba(255,255,255,0.6); }
+  input[type=text]:focus, input[type=tel]:focus, input[type=email]:focus{ outline:none; border-bottom-color:#fff; }
   input.input-error{ border-bottom-color:#FFB4A0; }
 
   .date-field{ position:relative; }
@@ -433,6 +433,14 @@
       <div class="field">
         <label>CPF ou número do documento<span class="en">CPF or ID / passport number</span></label>
         <input type="text" id="g1doc">
+      </div>
+      <div class="field">
+        <label>Telefone / WhatsApp<span class="en">Phone / WhatsApp number</span></label>
+        <input type="tel" id="g1phone" inputmode="tel" autocomplete="tel" placeholder="+55 41 9XXXX-XXXX">
+      </div>
+      <div class="field">
+        <label>E-mail<span class="en">Email address</span></label>
+        <input type="email" id="g1email" inputmode="email" autocomplete="email">
       </div>
       <div class="field">
         <label>Documento de identificação<span class="en">ID document</span></label>
@@ -1136,10 +1144,22 @@ function validateStep1(){
 
   const g1name = document.getElementById('g1name').value.trim();
   const g1doc = document.getElementById('g1doc').value.trim();
+  const g1phone = document.getElementById('g1phone').value.trim();
+  const g1email = document.getElementById('g1email').value.trim();
   const g1file = document.getElementById('g1file');
 
   if(!g1name || !g1doc){
     errBox.textContent = 'Por favor, preencha nome e documento do hóspede 1. / Please fill in guest 1\'s name and document number.';
+    errBox.style.display = 'block';
+    return;
+  }
+  if(!g1phone){
+    errBox.textContent = 'Por favor, informe o telefone do hóspede 1. / Please provide guest 1\'s phone number.';
+    errBox.style.display = 'block';
+    return;
+  }
+  if(g1email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g1email)){
+    errBox.textContent = 'Por favor, informe um e-mail válido. / Please enter a valid email address.';
     errBox.style.display = 'block';
     return;
   }
@@ -1254,6 +1274,7 @@ function buildPortariaMessage(d){
   L.push('');
   L.push('Hospede 1: ' + d.g1name);
   L.push('Documento: ' + d.g1doc);
+  L.push('Telefone: ' + d.g1phone);
   if(d.g2name){
     L.push('Hospede 2: ' + d.g2name);
     L.push('Documento: ' + d.g2doc);
@@ -1279,7 +1300,8 @@ function sendNtfy(d){
   const body =
     'APT ' + d.unit + ' (' + d.name + ')\n' +
     d.checkinBR + ' -> ' + d.checkoutBR + '\n' +
-    'Hospede: ' + d.g1name + ' (' + d.g1doc + ')' +
+    'Hospede: ' + d.g1name + ' (' + d.g1doc + ')\n' +
+    'Tel: ' + d.g1phone + (d.g1email ? ' | ' + d.g1email : '') +
     (d.g2name ? '\n+ ' + d.g2name + ' (' + d.g2doc + ')' : '') +
     '\nEstacionamento: ' + (d.parking ? 'SIM - ' + d.carModel + ' ' + d.carPlate : 'nao');
 
@@ -1330,7 +1352,8 @@ function sendNtfyFallback(d, detail){
       'O formulario nao chegou ao backend.\n' +
       'APT ' + d.unit + ' (' + d.name + ')\n' +
       d.checkinBR + ' -> ' + d.checkoutBR + '\n' +
-      'Hospede: ' + d.g1name + ' (' + d.g1doc + ')' +
+      'Hospede: ' + d.g1name + ' (' + d.g1doc + ')\n' +
+      'Tel: ' + d.g1phone + (d.g1email ? ' | ' + d.g1email : '') +
       (d.g2name ? '\n+ ' + d.g2name + ' (' + d.g2doc + ')' : '') +
       '\nErro: ' + (detail || 'desconhecido') +
       '\nContacte o hospede para os documentos.'
@@ -1370,6 +1393,8 @@ async function submitForm(){
     checkoutBR: formatDMY(calendarStates['checkout'].selected),
     g1name: document.getElementById('g1name').value.trim(),
     g1doc:  document.getElementById('g1doc').value.trim(),
+    g1phone: document.getElementById('g1phone').value.trim(),
+    g1email: document.getElementById('g1email').value.trim(),
     g2name: guest2Active ? document.getElementById('g2name').value.trim() : '',
     g2doc:  guest2Active ? document.getElementById('g2doc').value.trim()  : '',
     parking: parking,
@@ -1402,6 +1427,8 @@ async function submitForm(){
     guest1: {
       name: d.g1name,
       doc: d.g1doc,
+      phone: d.g1phone,
+      email: d.g1email,
       photoBase64: file1.dataset.b64,
       photoType: (file1.files[0] && file1.files[0].type) || 'image/jpeg'
     },
