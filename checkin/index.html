@@ -10,7 +10,7 @@
   :root{ --grad1:#7E876E; --grad-mid:#9A8258; --grad2:#8E5540; --gold:#cbab5e; }
   body, .step, .park-choice, .apt-card, .footer .brand, .kicker{ transition:background .55s ease, border-color .35s ease, color .35s ease; }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html,body{ height:100%; }
+  html{ min-height:100%; }
   body{
     font-family:'Poppins',sans-serif;
     background:linear-gradient(150deg, var(--grad1) 0%, var(--grad-mid) 50%, var(--grad2) 100%);
@@ -265,7 +265,8 @@
   .footer .place{ font-size:11px; font-weight:400; letter-spacing:2px; text-transform:uppercase; opacity:0.7; }
 
   .consent{ margin:8px 0 6px; }
-  .consent-label{ display:flex; align-items:flex-start; gap:14px; text-align:left; cursor:pointer; }
+  .consent-label{ display:flex; align-items:flex-start; gap:14px; text-align:left; cursor:pointer;
+    text-transform:none; letter-spacing:0.2px; font-weight:400; font-size:inherit; }
   .consent-label input[type=checkbox]{ position:absolute; opacity:0; width:26px; height:26px; cursor:pointer; }
   .consent-box{ flex:0 0 26px; width:26px; height:26px; margin-top:1px; border:2px solid rgba(255,255,255,0.85); border-radius:6px; position:relative; }
   .consent-label input:checked + .consent-box{ background:#fff; }
@@ -333,17 +334,154 @@
   .modal-body h4:first-child{ margin-top:0; }
   .modal-body p{ margin-bottom:12px; opacity:0.95; }
   .modal-body .divider{ height:1px; background:#E8E5D8; margin:24px 0; }
-  .modal-body .lang-label{ font-size:13px; letter-spacing:1px; text-transform:uppercase; color:#A67C3D; font-weight:700; margin-bottom:16px; }
+  .modal-body .lang-label{ display:none; }
+  .modal-body .lang-label-old{ font-size:13px; letter-spacing:1px; text-transform:uppercase; color:#A67C3D; font-weight:700; margin-bottom:16px; }
   .modal-foot{ padding:18px 22px; border-top:1px solid #E8E5D8; flex:0 0 auto; }
   .modal-foot button{
     width:100%; padding:17px; border:none; border-radius:999px; background:#2A2A22; color:#fff;
     font-family:'Poppins',sans-serif; font-size:15px; font-weight:700; letter-spacing:1px;
     text-transform:uppercase; cursor:pointer; min-height:54px;
   }
+
+  /* ---------- one language at a time ----------
+     Portuguese and English live side by side in the markup; the body class
+     decides which one the guest sees. In English mode the English text takes
+     on the full styling of the element it sits in. */
+  body.lang-pt .en{ display:none !important; }
+  body.lang-en .pt{ display:none !important; }
+  body.lang-en .en{
+    font-size:inherit !important; font-weight:inherit !important; opacity:inherit !important;
+    letter-spacing:inherit !important; text-transform:inherit !important; margin-top:0 !important;
+  }
+
+  .topbar{ display:flex; justify-content:center; margin-bottom:22px; }
+  .lang-switch{
+    display:inline-flex; border:1.5px solid rgba(255,255,255,0.5); border-radius:999px; overflow:hidden;
+  }
+  .lang-switch button{
+    background:transparent; border:none; color:#fff; font-family:'Poppins',sans-serif;
+    font-size:12px; font-weight:600; letter-spacing:1.5px; padding:7px 16px; cursor:pointer;
+  }
+  .lang-switch button.on{ background:rgba(255,255,255,0.95); color:#4A4436; }
+
+  .step-label{
+    text-align:center; font-size:12px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase;
+    opacity:0.85; margin:-18px 0 22px;
+  }
+
+  .review{
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22);
+    border-radius:16px; padding:6px 18px; margin:0 0 26px;
+  }
+  .review .r{
+    display:flex; justify-content:space-between; gap:14px; padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,0.14); font-size:14px; line-height:1.45;
+  }
+  .review .r:last-child{ border-bottom:none; }
+  .review .k{ opacity:0.75; flex:0 0 auto; }
+  .review .v{ text-align:right; font-weight:600; }
+  .review .edit{
+    display:block; text-align:right; font-size:11px; letter-spacing:1px; text-transform:uppercase;
+    opacity:0.75; cursor:pointer; text-decoration:underline; margin-top:2px; font-weight:500;
+  }
+
+  input[type=date].date-native{
+    display:block; width:100%; background:transparent; border:none; border-bottom:2px solid rgba(255,255,255,0.7);
+    color:#fff; font-family:'Poppins',sans-serif; font-size:17px; font-weight:500; padding:10px 4px 12px;
+    text-align:center; color-scheme:dark; -webkit-appearance:none; appearance:none; border-radius:0; min-height:48px;
+  }
+  .sub-panel{
+    display:none; margin:18px 0 4px; padding:20px 16px 4px; border-radius:16px;
+    background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.2);
+  }
+  .sub-panel.show{ display:block; animation:fadeUp .3s ease; }
+
+  /* ---------- chips (single and multi select) ---------- */
+  .chip-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .chip{
+    padding:11px 16px; border-radius:999px; cursor:pointer;
+    background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.32);
+    color:#fff; font-family:'Poppins',sans-serif; font-size:14px; font-weight:600;
+    line-height:1.3; text-align:center; transition:all .2s; -webkit-tap-highlight-color:transparent;
+  }
+  .chip .en{ display:block; font-size:11px; font-weight:400; opacity:0.8; margin-top:2px; }
+  .chip.selected{ background:rgba(255,255,255,0.95); color:#4A4436; border-color:#fff; }
+  .chip.selected .en{ opacity:0.65; }
+  .chip:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+
+  .hint{ text-align:center; font-size:13px; line-height:1.55; opacity:0.85; margin-top:12px; }
+  .hint .en{ display:block; font-size:12px; opacity:0.85; margin-top:3px; }
+
+  select.select-input, textarea.text-area{
+    display:block; width:100%; background:transparent; border:none;
+    border-bottom:2px solid rgba(255,255,255,0.7); color:#fff;
+    font-family:'Poppins',sans-serif; font-size:17px; font-weight:500; padding:10px 4px 12px;
+    text-align:center; text-align-last:center; -webkit-appearance:none; appearance:none; border-radius:0;
+  }
+  select.select-input option{ color:#2A2A22; }
+  textarea.text-area{ font-size:15px; resize:vertical; min-height:52px; text-align:center; }
+  textarea.text-area::placeholder{ color:rgba(255,255,255,0.6); }
+  select.select-input:focus, textarea.text-area:focus{ outline:none; border-bottom-color:#fff; }
+
+  .step-divider{ width:40px; height:1px; background:rgba(255,255,255,0.45); margin:34px auto 30px; }
+
+  /* ---------- extras ---------- */
+  .extra{
+    display:flex; align-items:flex-start; gap:14px; text-align:left; cursor:pointer; width:100%;
+    background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.28);
+    border-radius:16px; padding:16px 16px; margin-bottom:12px; color:#fff;
+    font-family:'Poppins',sans-serif; transition:all .2s; -webkit-tap-highlight-color:transparent;
+  }
+  .extra .box{
+    flex:0 0 24px; width:24px; height:24px; margin-top:2px; border-radius:50%;
+    border:1.5px solid rgba(255,255,255,0.7); display:flex; align-items:center; justify-content:center;
+    font-size:12px; color:transparent;
+  }
+  .extra .body{ flex:1; min-width:0; display:block; }
+  .extra .title, .extra .desc{ display:block; }
+  .extra .title{ font-size:15px; font-weight:600; line-height:1.35; }
+  .extra .title .en{ display:block; font-size:12px; font-weight:400; opacity:0.8; margin-top:2px; }
+  .extra .desc{ font-size:12.5px; line-height:1.5; opacity:0.82; margin-top:6px; }
+  .extra .price{ flex:0 0 auto; font-size:14px; font-weight:700; color:var(--gold); white-space:nowrap; margin-top:1px; }
+  .extra.selected{ background:rgba(255,255,255,0.95); border-color:#fff; color:#4A4436; }
+  .extra.selected .box{ background:#4A4436; border-color:#4A4436; color:#fff; }
+  .extra.selected .price{ color:#8A6A2E; }
+  .extra:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+  .extra-sub{ display:none; margin:-4px 0 16px; padding:0 6px; }
+  .extra-sub.show{ display:block; }
+
+  .opt-in{ margin-top:26px; }
+  .opt-in .consent-txt{ font-size:14px; }
+  .opt-in .consent-txt .en{ font-size:12.5px; }
+
+  /* ---------- success ---------- */
+  .next-box{
+    text-align:left; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22);
+    border-radius:16px; padding:18px 18px 8px; margin:22px 0 0;
+  }
+  .next-box h5{
+    font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:12px; text-align:center;
+  }
+  .next-box .row{ font-size:14.5px; line-height:1.55; margin-bottom:12px; }
+  .next-box .row .en{ display:block; font-size:12.5px; opacity:0.8; margin-top:2px; }
+  .next-box .pix-line{ font-weight:700; letter-spacing:0.5px; }
+  .ig-link{
+    display:inline-block; margin-top:26px; color:#fff; text-decoration:none; font-size:13px;
+    font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+    border-bottom:1.5px solid rgba(255,255,255,0.6); padding-bottom:3px;
+  }
 </style>
 </head>
-<body>
+<body class="lang-pt">
 <div class="panel">
+
+  <div class="topbar">
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" class="on">PT</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
 
   <div class="kicker" id="kicker">SUA CHEGADA · CUIDAMOS DE TUDO</div>
   <div class="progress" id="progress">
@@ -352,7 +490,9 @@
     <div class="dot" data-step="2"></div>
     <div class="dot" data-step="3"></div>
     <div class="dot" data-step="4"></div>
+    <div class="dot" data-step="5"></div>
   </div>
+  <div class="step-label" id="stepLabel"></div>
 
   <div id="formArea">
 
@@ -370,7 +510,7 @@
           <div class="suffix">LogCentro</div>
           <div class="hairline"></div>
           <div class="listing">Vista Incr&iacute;vel no Centro</div>
-          <div class="desc">9&ordm; andar &middot; varanda sobre o Passeio P&uacute;blico</div>
+          <div class="desc">9&ordm; andar &middot; varanda sobre o Passeio P&uacute;blico<span class="en">9th floor &middot; balcony over Passeio P&uacute;blico</span></div>
         </button>
 
         <button type="button" class="apt-card" id="aptCard1109" onclick="chooseApartment('1109')">
@@ -379,13 +519,13 @@
           <div class="suffix">LogCentro</div>
           <div class="hairline"></div>
           <div class="listing">Conforto &amp; Estilo no Centro</div>
-          <div class="desc">11&ordm; andar &middot; vista alta sobre a cidade</div>
+          <div class="desc">11&ordm; andar &middot; vista alta sobre a cidade<span class="en">11th floor &middot; high city views</span></div>
         </button>
       </div>
 
       <div class="error-box" id="errorBoxApt"></div>
       <div class="btn-row">
-        <button type="button" class="btn btn-primary" onclick="validateApartment()">Continuar</button>
+        <button type="button" class="btn btn-primary" onclick="validateApartment()">Continuar<span class="en">Continue</span></button>
       </div>
     </div>
 
@@ -398,14 +538,14 @@
 
       <div class="date-field" style="margin-top:34px">
         <label>Check-in<span class="en">Check-in date</span></label>
-        <input type="text" id="checkinInput" class="date-input" placeholder="DD/MM/AAAA" autocomplete="off">
+        <input type="text" id="checkinInput" class="date-input" placeholder="DD/MM/AAAA" data-pt-ph="DD/MM/AAAA" data-en-ph="DD/MM/YYYY" autocomplete="off">
         <div class="calendar-popup" id="checkinPopup"></div>
       </div>
       <div class="field-error" id="checkinError"></div>
 
       <div class="date-field" style="margin-top:22px">
         <label>Check-out<span class="en">Check-out date</span></label>
-        <input type="text" id="checkoutInput" class="date-input" placeholder="DD/MM/AAAA" autocomplete="off">
+        <input type="text" id="checkoutInput" class="date-input" placeholder="DD/MM/AAAA" data-pt-ph="DD/MM/AAAA" data-en-ph="DD/MM/YYYY" autocomplete="off">
         <div class="calendar-popup" id="checkoutPopup"></div>
       </div>
       <div class="field-error" id="checkoutError"></div>
@@ -415,15 +555,26 @@
         <div class="span" id="staySummarySpan"></div>
       </div>
 
+      <div class="field" style="margin-top:32px; margin-bottom:0">
+        <label>Onde você reservou?<span class="en">Where did you book?</span></label>
+        <div class="chip-row" id="channelRow">
+          <button type="button" class="chip" data-value="airbnb">Airbnb</button>
+          <button type="button" class="chip" data-value="booking">Booking.com</button>
+          <button type="button" class="chip" data-value="direct">Site 903LogCentro<span class="en">903LogCentro website</span></button>
+          <button type="button" class="chip" data-value="other">Outro<span class="en">Other</span></button>
+        </div>
+      </div>
+      <div class="error-box" id="errorBoxDates"></div>
+
       <div class="btn-row">
-        <button type="button" class="btn btn-back" onclick="goToStep(0)">Voltar</button>
-        <button type="button" class="btn btn-primary" onclick="validateStep0()">Continuar</button>
+        <button type="button" class="btn btn-back" onclick="goToStep(0)">Voltar<span class="en">Back</span></button>
+        <button type="button" class="btn btn-primary" onclick="validateStep0()">Continuar<span class="en">Continue</span></button>
       </div>
     </div>
 
-    <!-- STEP 1 — guest details + document upload -->
+    <!-- STEP 2 — guest details + document upload -->
     <div class="step" data-step="2">
-      <div class="section-head">Hóspede 1</div>
+      <div class="section-head">Hóspede 1<span class="en">Guest 1</span></div>
       <div class="section-sub">Dados e documento de identificação<span class="en">Your details and ID document</span></div>
 
       <div class="field">
@@ -434,13 +585,20 @@
         <label>CPF ou número do documento<span class="en">CPF or ID / passport number</span></label>
         <input type="text" id="g1doc">
       </div>
-      <div class="field">
-        <label>Telefone / WhatsApp<span class="en">Phone / WhatsApp number</span></label>
-        <input type="tel" id="g1phone" inputmode="tel" autocomplete="tel" placeholder="+55 41 9XXXX-XXXX">
+      <div id="contactFields">
+        <div class="field">
+          <label>Telefone / WhatsApp<span class="en">Phone / WhatsApp number</span></label>
+          <input type="tel" id="g1phone" inputmode="tel" autocomplete="tel" placeholder="+55 41 9XXXX-XXXX">
+          <div class="hint" id="phoneHint"></div>
+        </div>
+        <div class="field" id="emailField">
+          <label>E-mail<span class="en">Email address</span></label>
+          <input type="email" id="g1email" inputmode="email" autocomplete="email">
+        </div>
       </div>
-      <div class="field">
-        <label>E-mail<span class="en">Email address</span></label>
-        <input type="email" id="g1email" inputmode="email" autocomplete="email">
+      <div class="hint" id="platformContactNote" style="display:none; margin:-6px 0 26px">
+        Falaremos com você pelo aplicativo onde fez a reserva.
+        <span class="en">We will stay in touch through the app you booked with.</span>
       </div>
       <div class="field">
         <label>Documento de identificação<span class="en">ID document</span></label>
@@ -457,18 +615,18 @@
               <div class="head">Documento anexado<span class="en">Document attached</span></div>
               <div class="fname" id="g1filename"></div>
             </div>
-            <div class="attached-change">Trocar</div>
+            <div class="attached-change">Trocar<span class="en">Change</span></div>
           </div>
         </label>
       </div>
 
       <div class="add-guest-wrap">
-        <span class="add-guest" id="addGuestToggle">Adicionar segundo hóspede</span>
+        <span class="add-guest" id="addGuestToggle">Adicionar segundo hóspede<span class="en">Add a second guest</span></span>
       </div>
 
       <div id="guest2Fields">
         <div class="rule"></div>
-        <div class="section-head">Hóspede 2</div>
+        <div class="section-head">Hóspede 2<span class="en">Guest 2</span></div>
         <div class="section-sub">Dados e documento de identificação<span class="en">Your details and ID document</span></div>
 
         <div class="field">
@@ -494,7 +652,7 @@
                 <div class="head">Documento anexado<span class="en">Document attached</span></div>
                 <div class="fname" id="g2filename"></div>
               </div>
-              <div class="attached-change">Trocar</div>
+              <div class="attached-change">Trocar<span class="en">Change</span></div>
             </div>
           </label>
         </div>
@@ -502,14 +660,122 @@
 
       <div class="error-box" id="errorBox1"></div>
       <div class="btn-row">
-        <button type="button" class="btn btn-back" onclick="goToStep(1)">Voltar</button>
-        <button type="button" class="btn btn-primary" onclick="validateStep1()">Continuar</button>
+        <button type="button" class="btn btn-back" onclick="goToStep(1)">Voltar<span class="en">Back</span></button>
+        <button type="button" class="btn btn-primary" onclick="validateStep1()">Continuar<span class="en">Continue</span></button>
       </div>
     </div>
 
-    <!-- STEP 2 — parking upsell -->
+    <!-- STEP 3 — your stay (personalisation) -->
     <div class="step" data-step="3">
-      <div class="section-head" style="font-size:32px">Estacionamento</div>
+      <div class="section-head" style="font-size:32px">Sua estadia<span class="en">Your stay</span></div>
+      <div class="section-sub">
+        Respostas rápidas para prepararmos tudo do seu jeito.
+        <span class="en">A few quick taps so we can prepare everything your way.</span>
+      </div>
+
+      <div class="field">
+        <label>O que traz você a Curitiba?<span class="en">What brings you to Curitiba?</span></label>
+        <div class="chip-row" data-group="purpose">
+          <button type="button" class="chip" data-value="Prova ou concurso">Prova ou concurso<span class="en">An exam</span></button>
+          <button type="button" class="chip" data-value="Trabalho">Trabalho<span class="en">Work</span></button>
+          <button type="button" class="chip" data-value="Lazer">Lazer<span class="en">Leisure</span></button>
+          <button type="button" class="chip" data-value="Família">Família<span class="en">Family</span></button>
+          <button type="button" class="chip" data-value="Evento ou show">Evento ou show<span class="en">Event or concert</span></button>
+          <button type="button" class="chip" data-value="Outro">Outro<span class="en">Other</span></button>
+        </div>
+
+        <div class="sub-panel" id="examPanel">
+          <div class="hint" style="margin:0 0 20px; font-size:14px; opacity:1">
+            Boa sorte! Conte quando e onde é a prova e enviamos o melhor caminho e o horário ideal para sair.
+            <span class="en">Good luck! Tell us when and where your exam is and we will send you the best route and when to leave.</span>
+          </div>
+          <div class="field">
+            <label>Dia da prova<span class="en">Exam date</span></label>
+            <input type="date" class="date-native" id="examDate">
+          </div>
+          <div class="field">
+            <label>Local da prova<span class="en">Exam venue</span></label>
+            <input type="text" id="examVenue" placeholder="Opcional" data-pt-ph="Opcional: ex. UFPR Reitoria" data-en-ph="Optional: e.g. UFPR Reitoria">
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Que horas você chega?<span class="en">What time will you arrive?</span></label>
+        <select class="select-input" id="arrivalWindow">
+          <option value="" data-pt="Escolha um horário" data-en="Choose a time">Escolha um horário</option>
+          <option value="Antes das 15h" data-pt="Antes das 15h" data-en="Before 3 pm">Antes das 15h</option>
+          <option value="15h às 18h" data-pt="Entre 15h e 18h" data-en="3 pm to 6 pm">Entre 15h e 18h</option>
+          <option value="18h às 21h" data-pt="Entre 18h e 21h" data-en="6 pm to 9 pm">Entre 18h e 21h</option>
+          <option value="Depois das 21h" data-pt="Depois das 21h" data-en="After 9 pm">Depois das 21h</option>
+          <option value="Ainda não sei" data-pt="Ainda não sei" data-en="Not sure yet">Ainda não sei</option>
+        </select>
+        <div class="hint" id="earlyHint" style="display:none">
+          O check-in é a partir das 15h. Vamos incluir um pedido de check-in antecipado na próxima etapa.
+          <span class="en">Check-in is from 3 pm. We will add an early check-in request on the next step.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Primeira vez em Curitiba?<span class="en">First time in Curitiba?</span></label>
+        <div class="chip-row" data-group="firstTime">
+          <button type="button" class="chip" data-value="Sim">Sim<span class="en">Yes</span></button>
+          <button type="button" class="chip" data-value="Não">Não<span class="en">No</span></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Alguma comemoração?<span class="en">Celebrating anything?</span></label>
+        <div class="chip-row" data-group="occasion">
+          <button type="button" class="chip" data-value="Aniversário">Aniversário<span class="en">Birthday</span></button>
+          <button type="button" class="chip" data-value="Lua de mel ou bodas">Lua de mel ou bodas<span class="en">Honeymoon or anniversary</span></button>
+          <button type="button" class="chip" data-value="Aprovação ou formatura">Aprovação ou formatura<span class="en">Passing or graduating</span></button>
+          <button type="button" class="chip" data-value="Outra comemoração">Outra<span class="en">Something else</span></button>
+        </div>
+        <div class="hint" id="occasionHint" style="display:none">
+          Que ótimo! Entraremos em contato com algumas ideias para tornar o momento especial.
+          <span class="en">Lovely. We will be in touch with a few ideas to make it special.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>O que você gostaria na geladeira?<span class="en">What would you like in the fridge?</span></label>
+        <div class="hint" style="margin:-2px 0 14px">
+          Abastecemos antes da sua chegada. Você paga só o que consumir.
+          <span class="en">We stock it before you arrive. You only pay for what you use.</span>
+        </div>
+        <div class="chip-row" data-group="fridge" data-multi="true">
+          <button type="button" class="chip" data-value="Água e refrigerantes">Água e refrigerantes<span class="en">Water and soft drinks</span></button>
+          <button type="button" class="chip" data-value="Snacks e chocolates">Snacks e chocolates<span class="en">Snacks and chocolate</span></button>
+          <button type="button" class="chip" data-value="Cerveja artesanal de Curitiba">Cerveja artesanal<span class="en">Local craft beer</span></button>
+          <button type="button" class="chip" data-value="Vinho">Vinho<span class="en">Wine</span></button>
+          <button type="button" class="chip" data-value="Espumante">Espumante<span class="en">Sparkling wine</span></button>
+          <button type="button" class="chip" data-value="Sem bebidas alcoólicas" data-exclusive="true">Sem álcool<span class="en">No alcohol</span></button>
+        </div>
+      </div>
+
+      <div class="field" id="foundUsField" style="display:none">
+        <label>Como nos conheceu?<span class="en">How did you find us?</span></label>
+        <div class="chip-row" data-group="foundUs">
+          <button type="button" class="chip" data-value="Google">Google</button>
+          <button type="button" class="chip" data-value="Instagram">Instagram</button>
+          <button type="button" class="chip" data-value="Indicação">Indicação<span class="en">A friend</span></button>
+          <button type="button" class="chip" data-value="Empresa">Empresa<span class="en">My employer</span></button>
+          <button type="button" class="chip" data-value="Já me hospedei aqui">Já fiquei aqui<span class="en">Stayed before</span></button>
+          <button type="button" class="chip" data-value="Outro">Outro<span class="en">Other</span></button>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorBoxStay"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-back" onclick="goToStep(2)">Voltar<span class="en">Back</span></button>
+        <button type="button" class="btn btn-primary" onclick="validateStay()">Continuar<span class="en">Continue</span></button>
+      </div>
+    </div>
+
+    <!-- STEP 4 — parking and extras -->
+    <div class="step" data-step="4">
+      <div class="section-head" style="font-size:32px">Estacionamento<span class="en">Parking</span></div>
       <div class="section-sub">
         Vaga particular a poucos passos do prédio, reservada antes da sua chegada.
         <span class="en">Private parking steps from the building, reserved ahead of your arrival.</span>
@@ -543,45 +809,138 @@
         <div class="pix-box">
           <div class="pix-label">Pagamento antecipado via PIX (opcional)<span class="en">Optional advance payment via PIX</span></div>
           <div class="pix-key" id="pixKey"></div>
-          <button type="button" class="btn pix-copy" onclick="copyPix()">Copiar chave PIX</button>
+          <button type="button" class="btn pix-copy" onclick="copyPix()">Copiar chave PIX<span class="en">Copy PIX key</span></button>
         </div>
       </div>
 
       <div id="parkingDeclined" style="display:none; margin-top:20px">
         <div class="section-sub" style="margin-bottom:0">
-          Sem problema — se mudar de ideia, é só nos avisar.
-          <span class="en">No problem — just let us know if you change your mind.</span>
+          Sem problema. Se mudar de ideia, é só nos avisar.
+          <span class="en">No problem. Just let us know if you change your mind.</span>
         </div>
       </div>
 
+      <div class="step-divider"></div>
+
+      <div class="section-head" style="font-size:32px">Extras<span class="en">Extras</span></div>
+      <div class="section-sub">
+        Tudo opcional. Toque para adicionar; confirmamos cada pedido por mensagem.
+        <span class="en">All optional. Tap to add; we confirm every request by message.</span>
+      </div>
+
+      <div class="hint" id="examCheckoutHint" style="display:none; margin:0 0 16px; font-size:14px; opacity:1">
+        Sua prova é no dia do check-out. Peça o check-out tardio abaixo; se não for possível, guardamos sua bagagem enquanto você faz a prova.
+        <span class="en">Your exam is on check-out day. Request a late check-out below; if we cannot offer it, we will keep your luggage safe while you sit the exam.</span>
+      </div>
+
+      <button type="button" class="extra" data-extra="examKit" id="examKitCard" style="display:none">
+        <span class="box">&#10003;</span>
+        <span class="body">
+          <span class="title">Kit Dia de Prova<span class="en">Exam day kit</span></span>
+          <span class="desc">Deixado na véspera: água, frutas, café e um lanche leve para a manhã da prova.<span class="en">Left the evening before: water, fruit, coffee and a light snack for exam morning.</span></span>
+        </span>
+      </button>
+
+      <button type="button" class="extra" data-extra="breakfastEssentials">
+        <span class="box">&#10003;</span>
+        <span class="body">
+          <span class="title">Café da manhã Essentials<span class="en">Essentials breakfast</span></span>
+          <span class="desc">Pão, presunto, queijo e suco de laranja, prontos na geladeira.<span class="en">Bread, ham, cheese and orange juice, ready in the fridge.</span></span>
+        </span>
+        <span class="price">R$65</span>
+      </button>
+
+      <button type="button" class="extra" data-extra="breakfastCuritiba">
+        <span class="box">&#10003;</span>
+        <span class="body">
+          <span class="title">The Curitiba Breakfast</span><span class="desc" style="margin-top:2px">Para dois hóspedes, até duas manhãs.<span class="en">For two guests, up to two mornings.</span></span>
+          <span class="desc">Nossa seleção completa de café da manhã com produtos locais.<span class="en">Our full breakfast selection with local produce.</span></span>
+        </span>
+        <span class="price">R$135</span>
+      </button>
+
+      <div class="extra-sub" id="foodSub">
+        <label style="font-size:13px; margin-bottom:4px">Restrições alimentares<span class="en">Dietary needs</span></label>
+        <textarea class="text-area" id="foodNotes" rows="2" placeholder="Opcional: ex. sem lactose" data-pt-ph="Opcional: ex. sem lactose" data-en-ph="Optional: e.g. lactose free"></textarea>
+      </div>
+
+      <button type="button" class="extra" data-extra="transfer">
+        <span class="box">&#10003;</span>
+        <span class="body">
+          <span class="title">Transfer privativo<span class="en">Private airport transfer</span></span>
+          <span class="desc">Motorista de confiança, ida e volta ao aeroporto. A partir de R$300.<span class="en">A trusted driver to and from the airport. From R$300.</span></span>
+        </span>
+      </button>
+      <div class="extra-sub" id="transferSub">
+        <input type="text" id="flightInfo" placeholder="Voo e horário de chegada" data-pt-ph="Voo e horário de chegada" data-en-ph="Flight number and arrival time">
+      </div>
+
+      <button type="button" class="extra" data-extra="earlyCheckin">
+        <span class="box">&#10003;</span>
+        <span class="body">
+          <span class="title">Check-in antecipado<span class="en">Early check-in</span></span>
+          <span class="desc">Sujeito à disponibilidade. Informamos o valor por mensagem.<span class="en">Subject to availability. We will confirm the price by message.</span></span>
+        </span>
+      </button>
+
+      <button type="button" class="extra" data-extra="lateCheckout">
+        <span class="box">&#10003;</span>
+        <span class="body">
+          <span class="title">Check-out tardio<span class="en">Late check-out</span></span>
+          <span class="desc">Sujeito à disponibilidade. Informamos o valor por mensagem. Se não for possível, guardamos sua bagagem.<span class="en">Subject to availability. We will confirm the price by message. If it is not possible, we can store your luggage.</span></span>
+        </span>
+      </button>
+
+      <button type="button" class="extra" data-extra="iron">
+        <span class="box">&#10003;</span>
+        <span class="body">
+          <span class="title">Ferro de passar<span class="en">Iron</span></span>
+          <span class="desc">Entregue na portaria, para uso na lavanderia do 10&ordm; andar.<span class="en">Left with the door team, for use in the 10th floor laundry room.</span></span>
+        </span>
+        <span class="price">Cortesia<span class="en">Complimentary</span></span>
+      </button>
+
       <div class="error-box" id="errorBox2"></div>
       <div class="btn-row">
-        <button type="button" class="btn btn-back" onclick="goToStep(2)">Voltar</button>
-        <button type="button" class="btn btn-primary" onclick="validateStep2()">Continuar</button>
+        <button type="button" class="btn btn-back" onclick="goToStep(3)">Voltar<span class="en">Back</span></button>
+        <button type="button" class="btn btn-primary" onclick="validateStep2()">Continuar<span class="en">Continue</span></button>
       </div>
     </div>
 
-    <!-- STEP 3 — terms & consent -->
-    <div class="step" data-step="4">
-      <div class="section-head" style="font-size:32px">Quase lá</div>
-      <div class="section-sub">Só falta confirmar os termos da hospedagem<span class="en">Just confirm the rental terms to finish</span></div>
+    <!-- STEP 5 — terms & consent -->
+    <div class="step" data-step="5">
+      <div class="section-head" style="font-size:32px">Quase lá<span class="en">Almost done</span></div>
+      <div class="section-sub">Confira os dados e confirme os termos.<span class="en">Check your details and confirm the terms.</span></div>
+
+      <div class="review" id="reviewBox"></div>
 
       <div class="consent">
         <label class="consent-label">
           <input type="checkbox" id="consent">
           <span class="consent-box"></span>
           <span class="consent-txt">
-            Confirmo que as informações e o documento fornecidos são verdadeiros, e li e concordo com os
-            <span class="terms-link" onclick="openTerms()">Termos de Locação</span> da hospedagem.
-            <span class="en">I confirm the information and document provided are true, and I have read and agree to the <span class="terms-link" onclick="openTerms()">Rental Terms</span> of this stay.</span>
+            Confirmo que os dados são verdadeiros, que todos os hóspedes têm 18 anos ou mais (ou estão com os pais ou responsáveis) e que li e aceito os
+            <span class="terms-link" onclick="openTerms()">Termos de Locação</span>.
+            <span class="en">I confirm the details are true, that all guests are 18 or over (or are with a parent or guardian), and that I have read and accept the <span class="terms-link" onclick="openTerms()">Rental Terms</span>.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="consent opt-in" id="optInWrap" style="display:none">
+        <label class="consent-label">
+          <input type="checkbox" id="marketingOptIn">
+          <span class="consent-box"></span>
+          <span class="consent-txt">
+            Quero receber novidades e condições exclusivas para hóspedes diretos do 903LogCentro. Opcional; você pode cancelar quando quiser.
+            <span class="en">I would like to hear about news and exclusive offers for 903LogCentro direct guests. Optional; you can unsubscribe at any time.</span>
           </span>
         </label>
       </div>
 
       <div class="error-box" id="errorBox3"></div>
       <div class="btn-row">
-        <button type="button" class="btn btn-back" onclick="goToStep(3)">Voltar</button>
-        <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitForm()">Enviar</button>
+        <button type="button" class="btn btn-back" onclick="goToStep(4)">Voltar<span class="en">Back</span></button>
+        <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitForm()">Enviar<span class="en">Submit</span></button>
       </div>
     </div>
 
@@ -589,16 +948,23 @@
 
   <div class="success" id="successBlock">
     <div class="mark">✓</div>
-    <div class="section-head" style="margin-bottom:20px">Tudo Pronto</div>
+    <div class="section-head" style="margin-bottom:20px">Tudo pronto<span class="en">All set</span></div>
     <p id="successAptLine" style="font-weight:600; letter-spacing:0.5px; margin-bottom:14px"></p>
-    <p>Seus dados foram recebidos com sucesso.</p>
-    <p class="en">All set — your details have been received.</p>
+    <p id="successGreeting" class="pt">Seus dados foram recebidos com sucesso.</p>
+    <p class="en" id="successGreetingEn" style="margin-bottom:0">All set. Your details have been received.</p>
+
+    <div class="next-box" id="nextBox" style="display:none">
+      <h5>Próximos passos<span class="en">Next steps</span></h5>
+      <div id="nextRows"></div>
+    </div>
+
+    <a class="ig-link" href="https://www.instagram.com/903logcentro/" target="_blank" rel="noopener">Siga @903logcentro<span class="en">Follow @903logcentro</span></a>
   </div>
 
   <div class="rule" style="margin-top:40px"></div>
   <div class="footer">
     <div class="brand" id="brandName">LOGCENTRO</div>
-    <div class="tag">Basta uma mensagem — cuidamos de tudo</div>
+    <div class="tag">Basta uma mensagem. Cuidamos de tudo.<span class="en">Just send a message. We take care of the rest.</span></div>
     <div class="place">Centro · Curitiba</div>
   </div>
 
@@ -608,115 +974,114 @@
 <div class="modal-overlay" id="termsModal">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>Termos de Locação · Rental Terms</h3>
+      <h3>Termos de Locação<span class="en">Rental Terms</span></h3>
       <button class="modal-close" onclick="closeTerms()">&times;</button>
     </div>
     <div class="modal-body" id="termsBody">
+      <div class="pt">
       <div class="lang-label">Português</div>
 
-      <h4>1. Termos de Locação &amp; Pagamento</h4>
-      <p>O hóspede concorda em alugar o apartamento mobiliado no {{APT}} para as datas especificadas através da plataforma de reserva. O pagamento do valor total foi realizado antecipadamente. Quaisquer serviços adicionais ou taxas extras serão acertados separadamente.</p>
-      <p>O hóspede reconhece e concorda integralmente com os termos deste contrato de locação.</p>
+      <h4>1. Reserva e pagamento</h4>
+      <p>O hóspede aluga o apartamento mobiliado {{APT}} para as datas informadas, por meio do canal em que fez a reserva. O valor da hospedagem foi pago antecipadamente. Serviços adicionais são combinados e pagos à parte.</p>
 
-      <h4>2. Check-in &amp; Check-out</h4>
-      <p>📥 Check-in: A partir das 15h<br>📤 Check-out: Até as 11h</p>
-      <p>⏳ O check-out tardio sem aprovação prévia poderá resultar em cobranças adicionais. Nossa equipe de limpeza trabalha com horários ajustados, então precisamos que o espaço esteja liberado no horário combinado!</p>
+      <h4>2. Check-in e check-out</h4>
+      <p>Check-in a partir das 15h. Check-out até as 11h.</p>
+      <p>Check-in antecipado e check-out tardio dependem de disponibilidade e de aprovação prévia. Permanecer além do horário sem aprovação pode gerar cobrança adicional, pois a equipe de limpeza prepara o apartamento para os próximos hóspedes.</p>
 
-      <h4>3. Regras da Casa &amp; Responsabilidades</h4>
-      <p>No {{APT}}, gostamos de manter tudo relaxado, mas com respeito — como uma festa entre amigos, só que sem a bagunça. Aqui está o que esperamos para que sua estadia seja nota 10:</p>
-      <p>✅ Check-out até 11h – nossa equipe de limpeza é tipo pit stop da Fórmula 1. Precisamos deixar tudo impecável para os próximos hóspedes. Sem atrasos sem aprovação!<br>
-      🚭 Proibido fumar dentro do apartamento ou na varanda. Caso contrário, uma taxa de R$500 será aplicada para limpeza profunda.<br>
-      🐾 Pets não são permitidos (ainda!)<br>
-      🔇 Respeite os vizinhos – se houver reclamações de barulho após as 22h, podemos intervir.<br>
-      🗑️ Descarte o lixo corretamente, usando as áreas de descarte designadas.</p>
-      <p>O descumprimento dessas regras pode resultar em cobranças adicionais, encerramento imediato da estadia ou perda do depósito.</p>
+      <h4>3. Regras da casa</h4>
+      <p>Não é permitido fumar no apartamento nem na varanda. Caso ocorra, será cobrada uma taxa de limpeza profunda de R$500.</p>
+      <p>Cães são bem-vindos mediante aprovação prévia, conforme o porte. Pode ser solicitado um depósito caução.</p>
+      <p>Pedimos silêncio a partir das 22h, em respeito aos vizinhos. Não são permitidas festas, fogos de artifício ou atividades ilegais. Em caso de reclamações graves, a estadia poderá ser encerrada sem reembolso.</p>
+      <p>Descarte o lixo nas áreas indicadas pelo prédio.</p>
+      <p>O descumprimento destas regras pode gerar cobranças adicionais ou o encerramento da estadia.</p>
 
-      <h4>4. Regra de Não Perturbação</h4>
-      <p>🚨 Sem festas barulhentas, fogos de artifício ou atividades ilegais. O {{APT}} está em uma área residencial. Se houver reclamações, o hóspede poderá ser solicitado a sair imediatamente e sem reembolso.</p>
+      <h4>4. Visitas</h4>
+      <p>Visitas são permitidas. A portaria pode pedir um documento e registrar o visitante, e em seguida liga para o telefone do apartamento para que você autorize ou não a entrada. A decisão final é sempre da portaria.</p>
 
-      <h4>5. Danos</h4>
-      <p>Caso ocorra algum dano, o hóspede concorda em cobrir os custos razoáveis de reparo ou substituição. Se algo quebrar, avise-nos — sem drama, sem julgamentos.</p>
+      <h4>5. Ferro de passar</h4>
+      <p>Por segurança, não mantemos ferro de passar no apartamento. Podemos disponibilizar um sob pedido, entregue na portaria, para uso exclusivo na lavanderia do 10º andar. Danos causados pelo uso dentro do apartamento serão cobrados.</p>
 
-      <h4>6. Direitos do Proprietário &amp; Acesso à Propriedade</h4>
-      <p>O anfitrião reserva o direito de entrar no apartamento em caso de emergência ou para investigar problemas graves (ex.: vazamento de água, reclamação de barulho excessivo). Sempre tentaremos notificar o hóspede com antecedência.</p>
+      <h4>6. Danos</h4>
+      <p>Em caso de dano, o hóspede arca com os custos razoáveis de reparo ou substituição. Se algo quebrar, avise-nos. Resolvemos juntos, sem complicação.</p>
 
-      <h4>7. Manutenção &amp; Reparos</h4>
-      <p>Garantimos que tudo esteja funcionando perfeitamente antes da sua chegada. Se algo não estiver certo, nos avise o quanto antes. Não há reembolso para pequenos inconvenientes (ex.: Wi-Fi um pouco lento ou lâmpada piscando).</p>
+      <h4>7. Acesso ao apartamento</h4>
+      <p>O anfitrião pode entrar no apartamento em caso de emergência ou para resolver um problema grave, como um vazamento. Sempre tentaremos avisar antes.</p>
 
-      <h4>8. Proibição de Sublocação</h4>
-      <p>O hóspede não pode sublocar ou transferir a reserva para outra pessoa sem aprovação prévia.</p>
+      <h4>8. Manutenção</h4>
+      <p>Tudo é verificado antes da sua chegada. Se algo não estiver funcionando, avise-nos assim que possível para resolvermos. Pequenos inconvenientes não dão direito a reembolso.</p>
 
-      <h4>9. Política de Cancelamento &amp; Reembolso</h4>
-      <p>Cancelamentos e reembolsos seguem as regras da plataforma onde a reserva foi feita. Qualquer alteração deve ser realizada diretamente pelo aplicativo.</p>
+      <h4>9. Sublocação</h4>
+      <p>A reserva não pode ser sublocada ou transferida a outra pessoa sem aprovação prévia.</p>
 
-      <h4>10. Estacionamento</h4>
-      <p>🚗 O apartamento não inclui vaga, mas temos parceria com o estacionamento TRI PARK, bem em frente ao prédio, com tarifa especial de R$40 por noite. Caso precise, avise-nos com antecedência para organizarmos.</p>
+      <h4>10. Cancelamento e reembolso</h4>
+      <p>{{CANCEL_PT}}</p>
 
-      <h4>11. Áreas Comuns</h4>
-      <p>Embora a área de churrasco não esteja disponível para estadias de curto prazo, você pode aproveitar o espaço da academia, piscina, lounge na cobertura e demais áreas comuns sem custo extra. O uso está limitado a 2 hóspedes por apartamento.</p>
+      <h4>11. Estacionamento</h4>
+      <p>O apartamento não inclui vaga. Temos parceria com o estacionamento TRI PARK, em frente ao prédio, com tarifa especial de R$40 por noite, reservada com antecedência.</p>
 
-      <h4>12. Cumprimento da Legislação Brasileira &amp; Resolução de Disputas</h4>
-      <p>Este contrato segue as leis de locação brasileiras, especificamente a Lei do Inquilinato (Lei nº 8.245/1991) para locações de curta duração. Quaisquer disputas serão resolvidas sob a jurisdição brasileira, na cidade de Curitiba.</p>
-      <p>📌 Ao confirmar esta locação, você reconhece que leu e concorda com estes termos.</p>
+      <h4>12. Áreas comuns</h4>
+      <p>Academia, piscina, lounge na cobertura e demais áreas comuns estão incluídos, para até 2 hóspedes por apartamento. A área de churrasco não está disponível para estadias de curta duração.</p>
 
-      <h4>13. Conecte-se Conosco!</h4>
-      <p>📸 Nos siga no Instagram! → @903LogCentro<br>Compartilhamos bastidores, destaques de hóspedes e dicas sobre Curitiba.</p>
-      <p>✈️ Boa viagem e, como dizemos na Irlanda: "Slán Abhaile!" (Volte sempre!) 🇮🇪</p>
+      <h4>13. Legislação</h4>
+      <p>Este contrato segue a legislação brasileira, em especial a Lei do Inquilinato (Lei nº 8.245/1991) para locações por temporada. Eventuais disputas serão resolvidas no foro da cidade de Curitiba.</p>
+      <p>Ao confirmar, você declara que leu e concorda com estes termos.</p>
 
-      <div class="divider"></div>
+      <p style="margin-top:22px">Boa viagem e, como dizemos na Irlanda, Slán abhaile.</p>
+
+      </div>
+      <div class="en">
       <div class="lang-label">English</div>
 
-      <h4>1. Rental Terms &amp; Payment</h4>
-      <p>The guest agrees to rent the fully furnished apartment at {{APT}} for the specified dates via the booking platform. Payment for the total amount has been paid in advance. Any additional services or charges will be settled separately.</p>
-      <p>Guest acknowledges full agreement to the terms of this rental contract.</p>
+      <h4>1. Booking and payment</h4>
+      <p>The guest rents the furnished apartment {{APT}} for the dates given, through the channel used to book. The accommodation has been paid in advance. Additional services are agreed and paid for separately.</p>
 
-      <h4>2. Check-in &amp; Check-out</h4>
-      <p>📥 Check-in: From 3:00 PM<br>📤 Check-out: By 11:00 AM</p>
-      <p>⏳ Late check-out without prior approval may result in additional charges. Our cleaning team runs a tight ship, so we need the space cleared on time!</p>
+      <h4>2. Check-in and check-out</h4>
+      <p>Check-in from 3 pm. Check-out by 11 am.</p>
+      <p>Early check-in and late check-out depend on availability and prior approval. Staying beyond check-out without approval may incur a charge, as the cleaning team prepares the apartment for the next guests.</p>
 
-      <h4>3. House Rules &amp; Responsibilities</h4>
-      <p>At {{APT}}, we like to keep things laid-back but respectful. Here's how to be an A+ guest:</p>
-      <p>✅ Check-out is by 11:00 AM. No late checkout without approval.<br>
-      🚭 No smoking inside the apartment or balcony — a R$500 deep-clean fee applies otherwise.<br>
-      🐾 No pets allowed (yet!)<br>
-      🔇 Respect the neighbours — noise complaints after 10:00 PM may require us to step in.<br>
-      🗑️ Dispose of trash properly, using the designated disposal area.</p>
-      <p>Failure to follow these rules may result in additional charges, immediate termination of the stay, or loss of deposit.</p>
+      <h4>3. House rules</h4>
+      <p>No smoking in the apartment or on the balcony. A R$500 deep cleaning fee applies if this rule is broken.</p>
+      <p>Dogs are welcome with prior approval, depending on size. A security deposit may be requested.</p>
+      <p>Please keep noise down from 10 pm, out of respect for the neighbours. No parties, fireworks or illegal activities. Serious complaints may lead to the stay being ended without a refund.</p>
+      <p>Please dispose of rubbish in the areas the building provides.</p>
+      <p>Breaking these rules may result in additional charges or the stay being ended.</p>
 
-      <h4>4. Non-Disturbance Clause</h4>
-      <p>🚨 No loud parties, fireworks, or illegal activities. {{APT}} is in a residential area. If the guest or their visitors violate this rule and receive a complaint, they may be required to leave immediately without refund.</p>
+      <h4>4. Visitors</h4>
+      <p>Visitors are welcome. The door team may ask for ID and register them, then call the apartment phone so you can approve or decline. The door team always has the final say.</p>
 
-      <h4>5. Damages</h4>
-      <p>If damage occurs, the guest agrees to cover reasonable repair or replacement costs. If something breaks, let us know — no drama, no judgment.</p>
+      <h4>5. Iron</h4>
+      <p>For safety, we do not keep an iron in the apartment. One can be provided on request, left with the door team, for use only in the laundry room on the 10th floor. Any damage from using it inside the apartment will be charged.</p>
 
-      <h4>6. Owner's Rights &amp; Property Access</h4>
-      <p>The host reserves the right to enter the apartment in case of emergency or to investigate a serious issue (e.g., water leak, major noise complaint). The host will always attempt to notify the guest beforehand.</p>
+      <h4>6. Damage</h4>
+      <p>If anything is damaged, the guest covers reasonable repair or replacement costs. If something breaks, just let us know and we will sort it out together.</p>
 
-      <h4>7. Maintenance &amp; Repairs</h4>
-      <p>We make sure everything is in top condition before your arrival. If something isn't working as it should, let us know ASAP. No refunds for minor inconveniences (e.g., a slow WiFi signal or a flickering light).</p>
+      <h4>7. Access to the apartment</h4>
+      <p>The host may enter the apartment in an emergency or to deal with a serious issue, such as a leak. We will always try to let you know first.</p>
 
-      <h4>8. No Subletting</h4>
-      <p>The guest may not sublet or transfer the reservation to another party without prior approval.</p>
+      <h4>8. Maintenance</h4>
+      <p>Everything is checked before you arrive. If something is not working, tell us as soon as possible so we can fix it. Minor inconveniences do not qualify for a refund.</p>
 
-      <h4>9. Cancellation &amp; Refund Policy</h4>
-      <p>Cancellations and refunds follow the policy set by the booking platform where you booked. Any amendments must be made directly at the app booking page.</p>
+      <h4>9. Subletting</h4>
+      <p>The booking may not be sublet or transferred to anyone else without prior approval.</p>
 
-      <h4>10. Parking</h4>
-      <p>🚗 Parking is not included, but our friends at TRI PARK right opposite the property have a special rate of R$40 per night. Please let us know in advance to arrange it.</p>
+      <h4>10. Cancellation and refunds</h4>
+      <p>{{CANCEL_EN}}</p>
 
-      <h4>11. Communal Spaces</h4>
-      <p>Whilst the BBQ area is currently unavailable for short-term guests, you are welcome to enjoy the gym, swimming pool, rooftop lounge, and other communal areas at no extra cost. Use is limited to 2 guests per property.</p>
+      <h4>11. Parking</h4>
+      <p>Parking is not included. Our partner TRI PARK, opposite the building, offers a special rate of R$40 per night, reserved in advance.</p>
 
-      <h4>12. Brazilian Law Compliance &amp; Dispute Resolution</h4>
-      <p>This agreement is governed by Brazilian rental laws, specifically Lei do Inquilinato (Law No. 8.245/1991) for short-term rentals. Any disputes shall be resolved under Brazilian jurisdiction in Curitiba.</p>
-      <p>📌 By confirming this rental, you acknowledge that you have read and agreed to these terms.</p>
+      <h4>12. Shared facilities</h4>
+      <p>The gym, pool, rooftop lounge and other shared areas are included, for up to 2 guests per apartment. The barbecue area is not available for short stays.</p>
 
-      <h4>13. Connect With Us!</h4>
-      <p>📸 Follow us on Instagram! → @903LogCentro<br>We share behind-the-scenes stories, guest highlights, and some Curitiba gems.</p>
-      <p>✈️ Safe travels, and as we say in Ireland, "Slán Abhaile!" (Safe journey home!) 🇮🇪</p>
+      <h4>13. Governing law</h4>
+      <p>This agreement is governed by Brazilian law, in particular the Lei do Inquilinato (Law No. 8.245/1991) for short stays. Any disputes will be settled in the courts of Curitiba.</p>
+      <p>By confirming, you declare that you have read and agree to these terms.</p>
+
+      <p style="margin-top:22px">Safe travels and, as we say in Ireland, Slán abhaile.</p>
+      </div>
     </div>
     <div class="modal-foot">
-      <button onclick="closeTerms()">Fechar / Close</button>
+      <button onclick="closeTerms()">Fechar<span class="en">Close</span></button>
     </div>
   </div>
 </div>
@@ -734,6 +1099,54 @@ const NTFY_TOPIC = "logcentro-checkin-dm7k2";
 const NTFY_URL   = "https://ntfy.sh/" + NTFY_TOPIC;
 const SEND_NTFY_FROM_FORM = false;
 
+/* ====== LANGUAGE ======
+   The guest sees one language at a time. Portuguese is the default for
+   Brazilian phones; anything else opens in English. ?lang=en forces English. */
+let LANG = 'pt';
+function L(pt, en){ return LANG === 'en' ? en : pt; }
+function bi(pt, en){ return '<span class="pt">' + pt + '</span><span class="en">' + en + '</span>'; }
+
+/* Wraps the Portuguese text that sits beside an English twin, so CSS can hide
+   whichever language is not in use. Only touches simple text elements. */
+const INLINE_TAGS = { SPAN:1, B:1, STRONG:1, EM:1, I:1, A:1, BR:1 };
+function wrapBilingual(root){
+  const scope = root && root.querySelectorAll ? root : document;
+  const targets = [];
+  scope.querySelectorAll('.en').forEach(en => { if(en.parentElement) targets.push(en.parentElement); });
+  if(root && root.nodeType === 1 && root.querySelector(':scope > .en')) targets.push(root);
+  targets.forEach(el => {
+    if(el.classList.contains('pt')) return;
+    const kids = Array.from(el.childNodes);
+    /* already split by bi(): leave it alone */
+    if(kids.some(n => n.nodeType === 1 && n.classList.contains('pt'))) return;
+    const loose = kids.filter(n => !(n.nodeType === 1 && (n.classList.contains('en') || n.classList.contains('pt'))));
+    if(!loose.some(n => (n.nodeType === 3 && n.textContent.trim()) || n.nodeType === 1)) return;
+    if(loose.some(n => n.nodeType === 1 && !INLINE_TAGS[n.tagName])) return;
+    const wrap = document.createElement('span');
+    wrap.className = 'pt';
+    el.insertBefore(wrap, loose[0]);
+    loose.forEach(n => wrap.appendChild(n));
+  });
+}
+
+function setLang(lang){
+  LANG = lang === 'en' ? 'en' : 'pt';
+  document.body.classList.toggle('lang-en', LANG === 'en');
+  document.body.classList.toggle('lang-pt', LANG === 'pt');
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'pt-BR';
+  document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+  document.querySelectorAll('option[data-pt]').forEach(o => { o.textContent = L(o.dataset.pt, o.dataset.en); });
+  document.querySelectorAll('[data-pt-ph]').forEach(i => { i.placeholder = L(i.dataset.ptPh, i.dataset.enPh); });
+  try { localStorage.setItem('logcentroLang', LANG); } catch(e) {}
+  if(typeof onLangChange === 'function') onLangChange();
+}
+
+function showErr(box, pt, en){
+  box.innerHTML = bi(pt, en);
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
 /* ====== PROPERTY THEMES ====== */
 const THEMES = {
   "903":  { name: "903LOGCENTRO",  display: "903LogCentro",  unit: "903",  floor: "9",
@@ -746,13 +1159,55 @@ const THEMES = {
             grad1: "#A65939", gradMid: "#914B35", grad2: "#7D4232", gold: "#E0B98C" }
 };
 
+/* ====== STRATEGY SETTINGS ======
+   Extras are paid to the company PIX (CNPJ), never a personal key, so guests
+   see they are paying a registered business. */
+const COMPANY_PIX = "58584490000109";
+const COMPANY_PIX_LABEL = "CNPJ 58.584.490/0001-09 · 903 Hospitality Co";
+
+/* Airbnb (reservations booked from 20 Nov 2026) does not allow hosts to ask
+   guests for phone or email unless a law or a documented building rule
+   requires it and the listing says so before booking. Set this to true ONLY
+   once the LogCentro building rule is confirmed in writing and quoted in both
+   Airbnb listings. While false, Airbnb guests are not asked for phone or email. */
+const BUILDING_RULE_REQUIRES_PHONE = false;
+
+const EXTRAS = {
+  breakfastEssentials: { pt: "Café da manhã Essentials",       en: "Essentials breakfast",      price: 65 },
+  breakfastCuritiba:   { pt: "The Curitiba Breakfast",          en: "The Curitiba Breakfast",    price: 135 },
+  transfer:            { pt: "Transfer privativo ida e volta",  en: "Private return transfer",   price: null },
+  earlyCheckin:        { pt: "Check-in antecipado",             en: "Early check-in",            price: null },
+  lateCheckout:        { pt: "Check-out tardio",                en: "Late check-out",            price: null },
+  iron:                { pt: "Ferro de passar (portaria)",      en: "Iron (from the door team)", price: 0 },
+  /* Set a price here (e.g. 35) once you decide one; null means "price confirmed by message". */
+  examKit:             { pt: "Kit Dia de Prova",                en: "Exam day kit",              price: null }
+};
+
+const CHANNEL_LABELS = { airbnb: "Airbnb", booking: "Booking.com", direct: "Direto (site 903LogCentro)", other: "Outro" };
+
 const params = new URLSearchParams(window.location.search);
 
 let apt = null;
 let theme = null;
 let aptDisplayName = "";
+let channel = null;
+const choices = { purpose: "", firstTime: "", occasion: "", fridge: [], foundUs: "" };
+const extrasChosen = {};
 
 const TERMS_TEMPLATE = document.getElementById('termsBody').innerHTML;
+
+function renderTerms(){
+  const cancelPT = channel === 'direct'
+    ? 'Cancelamentos e reembolsos seguem a política informada no site 903LogCentro no momento da reserva. Para qualquer alteração, fale diretamente conosco.'
+    : 'Cancelamentos e reembolsos seguem a política da plataforma onde a reserva foi feita. Alterações devem ser feitas diretamente pelo aplicativo da plataforma.';
+  const cancelEN = channel === 'direct'
+    ? 'Cancellations and refunds follow the policy shown on the 903LogCentro website when you booked. For any change, contact us directly.'
+    : 'Cancellations and refunds follow the policy of the platform you booked with. Any changes should be made through that platform’s app.';
+  document.getElementById('termsBody').innerHTML = TERMS_TEMPLATE
+    .split('{{APT}}').join(aptDisplayName || 'LogCentro')
+    .split('{{CANCEL_PT}}').join(cancelPT)
+    .split('{{CANCEL_EN}}').join(cancelEN);
+}
 
 function chooseApartment(code){
   if(!THEMES[code]) return;
@@ -767,8 +1222,7 @@ function chooseApartment(code){
 
   document.getElementById('brandName').textContent = theme.name;
   document.getElementById('pixKey').textContent = theme.pix;
-  document.getElementById('kicker').textContent = 'APARTAMENTO ' + theme.unit + ' \u00b7 SUA CHEGADA';
-  document.getElementById('termsBody').innerHTML = TERMS_TEMPLATE.split('{{APT}}').join(aptDisplayName);
+  renderTerms();
 
   document.getElementById('aptCard903').classList.toggle('selected', code === '903');
   document.getElementById('aptCard1109').classList.toggle('selected', code === '1109');
@@ -778,8 +1232,7 @@ function chooseApartment(code){
 function validateApartment(){
   const errBox = document.getElementById('errorBoxApt');
   if(!apt){
-    errBox.textContent = 'Por favor, selecione o apartamento. / Please select your apartment.';
-    errBox.style.display = 'block';
+    showErr(errBox, 'Por favor, selecione o apartamento.', 'Please select your apartment.');
     return;
   }
   errBox.style.display = 'none';
@@ -794,6 +1247,9 @@ if(params.get("apt") === "903" || params.get("apt") === "1109"){
 /* ====== DATE CALENDAR ENGINE ====== */
 const MONTHS_PT = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const WEEKDAYS_PT = ["D","S","T","Q","Q","S","S"];
+const MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const WEEKDAYS_EN = ["S","M","T","W","T","F","S"];
+function nightsLabel(n){ return n + ' ' + L(n === 1 ? 'noite' : 'noites', n === 1 ? 'night' : 'nights'); }
 const calendarStates = {};
 
 function pad2(n){ return n < 10 ? "0" + n : "" + n; }
@@ -906,17 +1362,17 @@ function renderCalendar(fieldId){
                   (state.viewYear === minDate.getFullYear() && state.viewMonth <= minDate.getMonth());
 
   const footText = fieldId === 'checkin'
-    ? 'Entrada a partir das 15h'
-    : (ci ? 'Saída até as 11h' : 'Escolha o check-in primeiro');
+    ? L('Entrada a partir das 15h', 'Check-in from 3 pm')
+    : (ci ? L('Saída até as 11h', 'Check-out by 11 am') : L('Escolha o check-in primeiro', 'Choose check-in first'));
 
   popup.innerHTML =
     '<div class="cal-header">' +
       '<button type="button" class="cal-nav" ' + (atFloor ? 'disabled' : '') +
         ' onclick="event.stopPropagation();changeMonth(\'' + fieldId + '\',-1)">&#8249;</button>' +
-      '<div class="cal-month-label">' + MONTHS_PT[state.viewMonth] + ' ' + state.viewYear + '</div>' +
+      '<div class="cal-month-label">' + (LANG === 'en' ? MONTHS_EN : MONTHS_PT)[state.viewMonth] + ' ' + state.viewYear + '</div>' +
       '<button type="button" class="cal-nav" onclick="event.stopPropagation();changeMonth(\'' + fieldId + '\',1)">&#8250;</button>' +
     '</div>' +
-    '<div class="cal-weekdays">' + WEEKDAYS_PT.map(w => '<div>' + w + '</div>').join('') + '</div>' +
+    '<div class="cal-weekdays">' + (LANG === 'en' ? WEEKDAYS_EN : WEEKDAYS_PT).map(w => '<div>' + w + '</div>').join('') + '</div>' +
     '<div class="cal-days">' + daysHtml + '</div>' +
     '<div class="cal-foot">' + footText + '</div>';
 }
@@ -963,7 +1419,7 @@ function updateStaySummary(){
   if(!ci || !co || co <= ci){ box.classList.remove('show'); return; }
   const n = Math.round((co - ci) / 86400000);
   document.getElementById('staySummaryNights').textContent =
-    n + (n === 1 ? ' noite' : ' noites');
+    nightsLabel(n);
   document.getElementById('staySummarySpan').textContent =
     formatDMY(ci) + '  \u2192  ' + formatDMY(co);
   box.classList.add('show');
@@ -1023,7 +1479,161 @@ function validateStep0(){
       'Check-out must be at least one day after check-in.');
     return;
   }
+  const errBox = document.getElementById('errorBoxDates');
+  if(!channel){
+    showErr(errBox, 'Por favor, diga onde fez a reserva.', 'Please tell us where you booked.');
+    return;
+  }
+  errBox.style.display = 'none';
   goToStep(2);
+}
+
+/* ====== BOOKING CHANNEL ======
+   Decides which contact fields are shown, the cancellation wording in the
+   terms, and whether the direct guest questions (how did you find us,
+   marketing opt-in) appear. */
+function contactMode(){
+  if(channel === 'direct') return 'required';
+  if(channel === 'airbnb') return BUILDING_RULE_REQUIRES_PHONE ? 'building' : 'hidden';
+  return 'optional';
+}
+
+function applyChannel(){
+  const mode = contactMode();
+  const contact = document.getElementById('contactFields');
+  const note = document.getElementById('platformContactNote');
+  const hint = document.getElementById('phoneHint');
+  contact.style.display = mode === 'hidden' ? 'none' : 'block';
+  note.style.display = mode === 'hidden' ? 'block' : 'none';
+  document.getElementById('emailField').style.display = (mode === 'required' || mode === 'optional') ? 'block' : 'none';
+  if(mode === 'building'){
+    hint.innerHTML = 'Exigido pelo regulamento do prédio para o cadastro na portaria.<span class="en">Required by the building rules for door team registration.</span>';
+  } else if(mode === 'optional'){
+    hint.innerHTML = 'Opcional. Útil caso a portaria precise falar com você na chegada.<span class="en">Optional. Useful if the door team needs to reach you on arrival.</span>';
+  } else {
+    hint.innerHTML = '';
+  }
+  if(mode === 'hidden'){
+    document.getElementById('g1phone').value = '';
+    document.getElementById('g1email').value = '';
+  }
+  document.getElementById('foundUsField').style.display = channel === 'direct' ? 'block' : 'none';
+  document.getElementById('optInWrap').style.display = channel === 'direct' ? 'block' : 'none';
+  if(channel !== 'direct'){
+    document.getElementById('marketingOptIn').checked = false;
+    choices.foundUs = '';
+    document.querySelectorAll('[data-group="foundUs"] .chip').forEach(c => c.classList.remove('selected'));
+  }
+  renderTerms();
+}
+
+document.querySelectorAll('#channelRow .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    channel = btn.dataset.value;
+    document.querySelectorAll('#channelRow .chip').forEach(c => c.classList.toggle('selected', c === btn));
+    document.getElementById('errorBoxDates').style.display = 'none';
+    applyChannel();
+  });
+});
+
+/* ====== CHIP GROUPS (your stay) ====== */
+document.querySelectorAll('.chip-row[data-group]').forEach(row => {
+  const group = row.dataset.group;
+  const multi = row.dataset.multi === 'true';
+  row.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.value;
+      if(multi){
+        let list = choices[group];
+        if(btn.dataset.exclusive === 'true'){
+          list = list.includes(value) ? [] : [value];
+        } else {
+          list = list.filter(v => {
+            const other = row.querySelector('.chip[data-value="' + v + '"]');
+            return !(other && other.dataset.exclusive === 'true');
+          });
+          list = list.includes(value) ? list.filter(v => v !== value) : list.concat(value);
+        }
+        choices[group] = list;
+        row.querySelectorAll('.chip').forEach(c => c.classList.toggle('selected', list.includes(c.dataset.value)));
+      } else {
+        choices[group] = choices[group] === value ? '' : value;
+        row.querySelectorAll('.chip').forEach(c => c.classList.toggle('selected', c.dataset.value === choices[group]));
+      }
+      if(group === 'purpose') applyPurpose();
+      if(group === 'occasion'){
+        const show = !!choices.occasion;
+        document.getElementById('occasionHint').style.display = show ? 'block' : 'none';
+      }
+    });
+  });
+});
+
+document.getElementById('arrivalWindow').addEventListener('change', (e) => {
+  document.getElementById('earlyHint').style.display = e.target.value === 'Antes das 15h' ? 'block' : 'none';
+  document.getElementById('errorBoxStay').style.display = 'none';
+});
+
+function isExamTrip(){ return choices.purpose === 'Prova ou concurso'; }
+
+function applyPurpose(){
+  const exam = isExamTrip();
+  document.getElementById('examPanel').classList.toggle('show', exam);
+  document.getElementById('examKitCard').style.display = exam ? 'flex' : 'none';
+  if(!exam && extrasChosen.examKit) toggleExtra('examKit', false);
+  const ci = calendarStates['checkin'] && calendarStates['checkin'].selected;
+  const co = calendarStates['checkout'] && calendarStates['checkout'].selected;
+  const ed = document.getElementById('examDate');
+  if(ci) ed.min = toISO(ci);
+  if(co) ed.max = toISO(co);
+  updateExamCheckoutHint();
+}
+
+function updateExamCheckoutHint(){
+  const co = calendarStates['checkout'] && calendarStates['checkout'].selected;
+  const ed = document.getElementById('examDate').value;
+  document.getElementById('examCheckoutHint').style.display =
+    (isExamTrip() && co && ed && ed === toISO(co)) ? 'block' : 'none';
+}
+document.getElementById('examDate').addEventListener('change', updateExamCheckoutHint);
+
+function validateStay(){
+  const errBox = document.getElementById('errorBoxStay');
+  if(!document.getElementById('arrivalWindow').value){
+    showErr(errBox, 'Por favor, informe o horário previsto de chegada.', 'Please tell us your expected arrival time.');
+    return;
+  }
+  errBox.style.display = 'none';
+  /* An arrival before 3 pm pre-selects the early check-in request. */
+  if(document.getElementById('arrivalWindow').value === 'Antes das 15h' && !extrasChosen.earlyCheckin){
+    toggleExtra('earlyCheckin', true);
+  }
+  goToStep(4);
+}
+
+/* ====== EXTRAS ====== */
+function toggleExtra(key, force){
+  const on = typeof force === 'boolean' ? force : !extrasChosen[key];
+  /* the two breakfast packs are alternatives */
+  if(on && key === 'breakfastEssentials') extrasChosen.breakfastCuritiba = false;
+  if(on && key === 'breakfastCuritiba')   extrasChosen.breakfastEssentials = false;
+  extrasChosen[key] = on;
+  document.querySelectorAll('.extra').forEach(el => {
+    el.classList.toggle('selected', !!extrasChosen[el.dataset.extra]);
+  });
+  document.getElementById('transferSub').classList.toggle('show', !!extrasChosen.transfer);
+  document.getElementById('foodSub').classList.toggle('show',
+    !!(extrasChosen.breakfastEssentials || extrasChosen.breakfastCuritiba || extrasChosen.examKit));
+}
+document.querySelectorAll('.extra').forEach(el => {
+  el.addEventListener('click', () => toggleExtra(el.dataset.extra));
+});
+
+function chosenExtras(){
+  return Object.keys(EXTRAS).filter(k => extrasChosen[k]);
+}
+function extrasPrepaidTotal(){
+  return chosenExtras().reduce((sum, k) => sum + (EXTRAS[k].price || 0), 0);
 }
 
 initDateField('checkin', params.get("in") || "");
@@ -1032,12 +1642,22 @@ updateStaySummary();
 
 /* ====== STEP NAVIGATION ====== */
 let currentStep = 0;
-function goToStep(n){
-  if(n === 0){
-    document.getElementById('kicker').textContent = 'SUA CHEGADA \u00b7 CUIDAMOS DE TUDO';
-  } else if(theme){
-    document.getElementById('kicker').textContent = 'APARTAMENTO ' + theme.unit + ' \u00b7 SUA CHEGADA';
+const STEP_NAMES = [
+  ['Apartamento', 'Apartment'], ['Datas', 'Dates'], ['Hóspedes', 'Guests'],
+  ['Sua estadia', 'Your stay'], ['Estacionamento e extras', 'Parking and extras'], ['Confirmação', 'Confirm']
+];
+function updateHeader(){
+  const k = document.getElementById('kicker');
+  if(currentStep === 0 || !theme){
+    k.textContent = L('SUA CHEGADA \u00b7 CUIDAMOS DE TUDO', 'YOUR ARRIVAL \u00b7 WE TAKE CARE OF IT');
+  } else {
+    k.textContent = L('APARTAMENTO ', 'APARTMENT ') + theme.unit + ' \u00b7 ' + L('SUA CHEGADA', 'YOUR ARRIVAL');
   }
+  const nm = STEP_NAMES[currentStep] || ['', ''];
+  document.getElementById('stepLabel').textContent =
+    L('Etapa ', 'Step ') + (currentStep + 1) + L(' de ', ' of ') + STEP_NAMES.length + ' \u00b7 ' + L(nm[0], nm[1]);
+}
+function goToStep(n){
   document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
   document.querySelector(`.step[data-step="${n}"]`).classList.add('active');
   document.querySelectorAll('.progress .dot').forEach(d => {
@@ -1046,17 +1666,19 @@ function goToStep(n){
     d.classList.toggle('done', ds < n);
   });
   currentStep = n;
+  updateHeader();
+  if(n === 3) applyPurpose();
+  if(n === 5) renderReview();
   window.scrollTo({top:0, behavior:'smooth'});
 }
-goToStep(0);
 
 /* ====== GUEST 2 TOGGLE ====== */
 document.getElementById('addGuestToggle').addEventListener('click', () => {
   const block = document.getElementById('guest2Fields');
   const showing = block.style.display === 'block';
   block.style.display = showing ? 'none' : 'block';
-  document.getElementById('addGuestToggle').textContent = showing
-    ? 'Adicionar segundo hóspede' : 'Remover segundo hóspede';
+  document.getElementById('addGuestToggle').innerHTML = showing
+    ? bi('Adicionar segundo hóspede', 'Add a second guest') : bi('Remover segundo hóspede', 'Remove second guest');
 });
 
 /* ====== FILE HANDLING (images compressed via canvas, PDFs passed through) ====== */
@@ -1070,7 +1692,7 @@ function handleFile(inputId, thumbId, filenameId, boxId){
   function markLoading(){
     box.classList.remove('has-file');
     box.classList.add('is-loading');
-    box.querySelector('.txt').innerHTML = 'A carregar o documento...<span class="en">Loading your document...</span>';
+    box.querySelector('.txt').innerHTML = 'Carregando o documento...<span class="en">Loading your document...</span>';
   }
   function markAttached(fileName){
     box.classList.remove('is-loading');
@@ -1091,7 +1713,7 @@ function handleFile(inputId, thumbId, filenameId, boxId){
 
     const maxBytes = 10 * 1024 * 1024;
     if(file.size > maxBytes){
-      alert('O arquivo é muito grande (máx. 10MB). / File is too large (max 10MB).');
+      alert(L('O arquivo é muito grande (máx. 10MB).', 'File is too large (max 10MB).'));
       input.value = '';
       markEmpty();
       return;
@@ -1106,7 +1728,7 @@ function handleFile(inputId, thumbId, filenameId, boxId){
         input.dataset.b64 = e.target.result.split(',')[1];
         markAttached('PDF · ' + file.name);
       };
-      reader.onerror = () => { markEmpty(); alert('Não foi possível ler o arquivo. / Could not read the file.'); };
+      reader.onerror = () => { markEmpty(); alert(L('Não foi possível ler o arquivo.', 'Could not read the file.')); };
       reader.readAsDataURL(file);
       return;
     }
@@ -1127,10 +1749,10 @@ function handleFile(inputId, thumbId, filenameId, boxId){
         mark.classList.add('has-thumb');
         markAttached(file.name);
       };
-      img.onerror = () => { markEmpty(); alert('Não foi possível ler a imagem. / Could not read the image.'); };
+      img.onerror = () => { markEmpty(); alert(L('Não foi possível ler a imagem.', 'Could not read the image.')); };
       img.src = e.target.result;
     };
-    reader.onerror = () => { markEmpty(); alert('Não foi possível ler o arquivo. / Could not read the file.'); };
+    reader.onerror = () => { markEmpty(); alert(L('Não foi possível ler o arquivo.', 'Could not read the file.')); };
     reader.readAsDataURL(file);
   });
 }
@@ -1149,23 +1771,20 @@ function validateStep1(){
   const g1file = document.getElementById('g1file');
 
   if(!g1name || !g1doc){
-    errBox.textContent = 'Por favor, preencha nome e documento do hóspede 1. / Please fill in guest 1\'s name and document number.';
-    errBox.style.display = 'block';
+    showErr(errBox, 'Por favor, preencha nome e documento do hóspede 1.', 'Please fill in guest 1\'s name and document number.');
     return;
   }
-  if(!g1phone){
-    errBox.textContent = 'Por favor, informe o telefone do hóspede 1. / Please provide guest 1\'s phone number.';
-    errBox.style.display = 'block';
+  const mode = contactMode();
+  if(!g1phone && (mode === 'required' || mode === 'building')){
+    showErr(errBox, 'Por favor, informe o telefone do hóspede 1.', 'Please provide guest 1\'s phone number.');
     return;
   }
   if(g1email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g1email)){
-    errBox.textContent = 'Por favor, informe um e-mail válido. / Please enter a valid email address.';
-    errBox.style.display = 'block';
+    showErr(errBox, 'Por favor, informe um e-mail válido.', 'Please enter a valid email address.');
     return;
   }
   if(!g1file.dataset.b64){
-    errBox.textContent = 'É obrigatório enviar o documento de identificação do hóspede 1. / Uploading guest 1\'s ID document is required.';
-    errBox.style.display = 'block';
+    showErr(errBox, 'É obrigatório enviar o documento de identificação do hóspede 1.', 'Uploading guest 1\'s ID document is required.');
     return;
   }
 
@@ -1175,13 +1794,11 @@ function validateStep1(){
     const g2doc = document.getElementById('g2doc').value.trim();
     const g2file = document.getElementById('g2file');
     if(!g2name || !g2doc){
-      errBox.textContent = 'Por favor, preencha nome e documento do hóspede 2. / Please fill in guest 2\'s name and document number.';
-      errBox.style.display = 'block';
+      showErr(errBox, 'Por favor, preencha nome e documento do hóspede 2.', 'Please fill in guest 2\'s name and document number.');
       return;
     }
     if(!g2file.dataset.b64){
-      errBox.textContent = 'É obrigatório enviar o documento de identificação do hóspede 2. / Uploading guest 2\'s ID document is required.';
-      errBox.style.display = 'block';
+      showErr(errBox, 'É obrigatório enviar o documento de identificação do hóspede 2.', 'Uploading guest 2\'s ID document is required.');
       return;
     }
   }
@@ -1217,9 +1834,9 @@ function chooseParking(wantsIt){
     const total = nights * 40;
     const totalEl = document.getElementById('parkTotal');
     if(nights > 0){
-      totalEl.textContent = nights + (nights === 1 ? ' noite' : ' noites') + ' × R$40 = R$' + total;
+      totalEl.textContent = nightsLabel(nights) + ' × R$40 = R$' + total;
     } else {
-      totalEl.textContent = 'R$40 por noite';
+      totalEl.textContent = L('R$40 por noite', 'R$40 per night');
     }
   }
 }
@@ -1228,9 +1845,9 @@ function copyPix(){
   const key = document.getElementById('pixKey').textContent;
   navigator.clipboard.writeText(key).then(() => {
     const btn = document.querySelector('.pix-copy');
-    const original = btn.textContent;
-    btn.textContent = 'Copiado!';
-    setTimeout(() => { btn.textContent = original; }, 1800);
+    const original = btn.innerHTML;
+    btn.innerHTML = bi('Copiado!', 'Copied!');
+    setTimeout(() => { btn.innerHTML = original; }, 1800);
   }).catch(() => {
     alert('Chave PIX: ' + key);
   });
@@ -1241,8 +1858,7 @@ function validateStep2(){
   errBox.style.display = 'none';
 
   if(parkingChoice === null){
-    errBox.textContent = 'Por favor, escolha uma opção acima. / Please choose an option above.';
-    errBox.style.display = 'block';
+    showErr(errBox, 'Por favor, escolha uma opção acima.', 'Please choose an option above.');
     return;
   }
 
@@ -1251,13 +1867,12 @@ function validateStep2(){
     const color = document.getElementById('carColor').value.trim();
     const plate = document.getElementById('carPlate').value.trim();
     if(!model || !color || !plate){
-      errBox.textContent = 'Por favor, preencha os dados do carro para reservar a vaga. / Please fill in your car details to reserve the spot.';
-      errBox.style.display = 'block';
+      showErr(errBox, 'Por favor, preencha os dados do carro para reservar a vaga.', 'Please fill in your car details to reserve the spot.');
       return;
     }
   }
 
-  goToStep(4);
+  goToStep(5);
 }
 
 /* ====== PORTARIA MESSAGE (Portuguese, ready to forward on WhatsApp) ====== */
@@ -1272,9 +1887,11 @@ function buildPortariaMessage(d){
   L.push('Check-in: ' + d.checkinBR + ' a partir das 15h');
   L.push('Check-out: ' + d.checkoutBR + ' ate as 11h');
   L.push('');
+  if(d.arrival) L.push('Chegada prevista: ' + d.arrival);
+  L.push('');
   L.push('Hospede 1: ' + d.g1name);
   L.push('Documento: ' + d.g1doc);
-  L.push('Telefone: ' + d.g1phone);
+  if(d.g1phone) L.push('Telefone: ' + d.g1phone);
   if(d.g2name){
     L.push('Hospede 2: ' + d.g2name);
     L.push('Documento: ' + d.g2doc);
@@ -1319,7 +1936,9 @@ function sendNtfy(d){
 /* Parking is a booking you have to action with TRI PARK, so it gets its own
    alert rather than being buried in the general check-in notification. */
 function sendNtfyParking(d){
-  if(!d.parking) return;
+  /* The Apps Script now sends the parking alert with a link to the guest's
+     registration page, so the browser only sends it as a backup when asked. */
+  if(!d.parking || !SEND_NTFY_FROM_FORM) return;
   return fetch(NTFY_URL, {
     method: 'POST',
     headers: {
@@ -1367,14 +1986,17 @@ async function submitForm(){
   errBox.style.display = 'none';
 
   if(!apt){
-    errBox.textContent = 'Por favor, volte ao inicio e selecione o apartamento. / Please go back and select your apartment.';
-    errBox.style.display = 'block';
+    showErr(errBox, 'Por favor, volte ao início e selecione o apartamento.', 'Please go back and select your apartment.');
+    return;
+  }
+
+  if(!channel){
+    showErr(errBox, 'Por favor, volte e diga onde fez a reserva.', 'Please go back and tell us where you booked.');
     return;
   }
 
   if(!document.getElementById('consent').checked){
-    errBox.textContent = 'Por favor, confirme a concordancia com os termos para continuar. / Please confirm agreement to the terms to continue.';
-    errBox.style.display = 'block';
+    showErr(errBox, 'Por favor, confirme que aceita os termos para continuar.', 'Please confirm agreement to the terms to continue.');
     return;
   }
 
@@ -1403,8 +2025,37 @@ async function submitForm(){
     carPlate: parking ? document.getElementById('carPlate').value.trim() : '',
     nights: nights,
     total: parking ? nights * 40 : 0,
-    pix: theme.pix
+    pix: theme.pix,
+    arrival: document.getElementById('arrivalWindow').value
   };
+
+  const extrasList = chosenExtras();
+  const flightInfo = extrasChosen.transfer ? document.getElementById('flightInfo').value.trim() : '';
+  const foodNotes = document.getElementById('foodSub').classList.contains('show')
+    ? document.getElementById('foodNotes').value.trim() : '';
+  const marketingOptIn = channel === 'direct' && document.getElementById('marketingOptIn').checked;
+
+  /* One readable block for the Sheet, the daily briefing and Nicole's fridge prep. */
+  const S = [];
+  S.push('Reserva: ' + CHANNEL_LABELS[channel]);
+  S.push('Motivo: ' + (choices.purpose || 'não informado'));
+  if(isExamTrip()){
+    const ed = document.getElementById('examDate').value;
+    S.push('Prova: ' + (ed ? ed.split('-').reverse().join('/') : 'data não informada') +
+      (document.getElementById('examVenue').value.trim() ? ' em ' + document.getElementById('examVenue').value.trim() : ''));
+  }
+  S.push('Primeira vez em Curitiba: ' + (choices.firstTime || 'não informado'));
+  S.push('Chegada prevista: ' + (d.arrival || 'não informado'));
+  if(choices.occasion) S.push('Comemoração: ' + choices.occasion);
+  S.push('Geladeira: ' + (choices.fridge.length ? choices.fridge.join(', ') : 'padrão'));
+  if(foodNotes) S.push('Preferências alimentares: ' + foodNotes);
+  S.push('Extras: ' + (extrasList.length ? extrasList.map(k => EXTRAS[k].pt).join(', ') : 'nenhum'));
+  if(flightInfo) S.push('Voo: ' + flightInfo);
+  if(channel === 'direct'){
+    S.push('Como nos conheceu: ' + (choices.foundUs || 'não informado'));
+    S.push('Aceita marketing: ' + (marketingOptIn ? 'sim' : 'não'));
+  }
+  const staySummary = S.join('\n');
 
   const payload = {
     apartment: aptDisplayName,
@@ -1424,6 +2075,24 @@ async function submitForm(){
     parkingCarPlate: d.carPlate,
     parkingNights: parking ? nights : 0,
     parkingTotal: parking ? nights * 40 : 0,
+    bookingChannel: channel,
+    staySummary: staySummary,
+    stay: {
+      purpose: choices.purpose,
+      firstTimeInCuritiba: choices.firstTime,
+      arrivalWindow: d.arrival,
+      occasion: choices.occasion,
+      fridge: choices.fridge,
+      foodNotes: foodNotes,
+      examDate: isExamTrip() ? document.getElementById('examDate').value : '',
+      examVenue: isExamTrip() ? document.getElementById('examVenue').value.trim() : '',
+      foundUs: channel === 'direct' ? choices.foundUs : ''
+    },
+    extras: extrasList,
+    extrasPrepaidTotal: extrasPrepaidTotal(),
+    flightInfo: flightInfo,
+    marketingOptIn: marketingOptIn,
+    marketingOptInTimestamp: marketingOptIn ? new Date().toISOString() : '',
     guest1: {
       name: d.g1name,
       doc: d.g1doc,
@@ -1441,7 +2110,7 @@ async function submitForm(){
   };
 
   btn.disabled = true;
-  btn.textContent = 'Enviando...';
+  btn.innerHTML = bi('Enviando...', 'Sending...');
 
   /* The DOM work is deliberately kept outside the network try/catch, so a
      rendering slip can never be reported to the guest as a send failure. */
@@ -1460,7 +2129,7 @@ async function submitForm(){
     } catch (err) {
       failureDetail = (err && err.message) ? err.message : String(err);
       if(attempt === 1){
-        btn.textContent = 'Tentando de novo...';
+        btn.innerHTML = bi('Tentando de novo...', 'Trying again...');
         await new Promise(r => setTimeout(r, 1200));
       }
     }
@@ -1470,15 +2139,11 @@ async function submitForm(){
     /* Tell David even when the backend is unreachable, so nothing is lost. */
     sendNtfyFallback(d, failureDetail);
     sendNtfyParking(d);
-    errBox.innerHTML =
-      'Não conseguimos enviar agora. Verifique sua conexão e toque em Enviar novamente.' +
-      '<span class="en" style="display:block; margin-top:8px; opacity:0.85">' +
-      'We could not send this right now. Check your connection and tap Enviar again.</span>' +
-      '<span class="en" style="display:block; margin-top:10px; opacity:0.6; font-size:12px">' +
-      (failureDetail || 'network error') + '</span>';
-    errBox.style.display = 'block';
+    showErr(errBox,
+      'Não conseguimos enviar agora. Verifique sua conexão e toque em Enviar novamente.',
+      'We could not send this right now. Check your connection and tap Submit again.');
     btn.disabled = false;
-    btn.textContent = 'Enviar';
+    btn.innerHTML = bi('Enviar', 'Submit');
     return;
   }
 
@@ -1487,13 +2152,130 @@ async function submitForm(){
 
   const line = document.getElementById('successAptLine');
   if(line){
-    line.textContent = 'Apartamento ' + d.unit + ' \u00b7 ' + d.checkinBR + ' \u2192 ' + d.checkoutBR;
+    line.innerHTML = bi('Apartamento ', 'Apartment ') + d.unit + ' \u00b7 ' + d.checkinBR + ' \u2192 ' + d.checkoutBR;
   }
+  renderSuccess(d, extrasList);
   document.getElementById('formArea').style.display = 'none';
   document.getElementById('progress').style.display = 'none';
+  document.getElementById('stepLabel').style.display = 'none';
   document.getElementById('successBlock').style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+/* ====== PERSONALISED CONFIRMATION ====== */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderSuccess(d, extrasList){
+  const first = escapeHtml((d.g1name || '').split(/\s+/)[0] || '');
+  const examLine = isExamTrip();
+  document.getElementById('successGreeting').innerHTML =
+    'Obrigado' + (first ? ', ' + first : '') + '. Recebemos tudo e já estamos preparando sua chegada.' +
+    (examLine ? ' Boa prova!' : '');
+  document.getElementById('successGreetingEn').innerHTML =
+    'Thank you' + (first ? ', ' + first : '') + '. We have everything and are getting ready for your arrival.' +
+    (examLine ? ' Good luck with your exam!' : '');
+
+  const rows = [];
+  const prepaid = extrasList.filter(k => EXTRAS[k].price);
+  const onRequest = extrasList.filter(k => !EXTRAS[k].price);
+  const names = (list, lang) => {
+    const n = list.map((k, i) => i === 0 ? EXTRAS[k][lang] : EXTRAS[k][lang].charAt(0).toLowerCase() + EXTRAS[k][lang].slice(1));
+    const and = lang === 'pt' ? ' e ' : ' and ';
+    return n.length > 1 ? n.slice(0, -1).join(', ') + and + n[n.length - 1] : n[0];
+  };
+
+  if(prepaid.length){
+    const total = prepaid.reduce((s, k) => s + EXTRAS[k].price, 0);
+    rows.push('<div class="row">' + bi(
+      names(prepaid, 'pt') + ': <b>R$' + total + '</b>. Seu pedido é confirmado após o pagamento via PIX para ' + COMPANY_PIX_LABEL + ':',
+      names(prepaid, 'en') + ': <b>R$' + total + '</b>. Your order is confirmed once paid by PIX to ' + COMPANY_PIX_LABEL + ':') +
+      '<span class="pix-line" style="display:block; margin-top:6px">' + COMPANY_PIX + '</span>' +
+      '<button type="button" class="btn pix-copy" id="companyPixBtn" style="margin:10px 0 4px; width:100%; min-height:48px; padding:12px" onclick="copyCompanyPix()">' +
+      bi('Copiar chave PIX', 'Copy PIX key') + '</button></div>');
+  }
+  if(onRequest.length){
+    rows.push('<div class="row">' + bi(
+      names(onRequest, 'pt') + ': confirmaremos disponibilidade e valores por mensagem.',
+      names(onRequest, 'en') + ': we will confirm availability and any price by message.') + '</div>');
+  }
+  if(d.parking){
+    rows.push('<div class="row">' + bi(
+      'Estacionamento TRI PARK: R$' + d.total + ' (' + d.nights + (d.nights === 1 ? ' noite' : ' noites') + '). Confirmaremos sua vaga por mensagem.',
+      'TRI PARK parking: R$' + d.total + ' (' + d.nights + (d.nights === 1 ? ' night' : ' nights') + '). We will confirm your space by message.') + '</div>');
+  }
+  if(examLine){
+    rows.push('<div class="row">' + bi(
+      'Antes da prova, enviamos o melhor caminho até o local e o horário ideal para sair.',
+      'Before your exam, we will send you the best route to the venue and when to leave.') + '</div>');
+  }
+  rows.push('<div class="row">' + bi(
+    'Avisaremos a portaria do LogCentro, na Rua Treze de Maio 400, sobre a sua chegada.',
+    'We will let the LogCentro front desk at Rua Treze de Maio 400 know you are coming.') + '</div>');
+
+  document.getElementById('nextRows').innerHTML = rows.join('');
+  document.getElementById('nextBox').style.display = 'block';
+}
+
+function copyCompanyPix(){
+  const btn = document.getElementById('companyPixBtn');
+  const done = () => {
+    const original = btn.innerHTML;
+    btn.innerHTML = bi('Copiado!', 'Copied!');
+    setTimeout(() => { btn.innerHTML = original; }, 1800);
+  };
+  if(navigator.clipboard){ navigator.clipboard.writeText(COMPANY_PIX).then(done).catch(() => alert('PIX: ' + COMPANY_PIX)); }
+  else { alert('PIX: ' + COMPANY_PIX); }
+}
+
+/* ====== REVIEW BEFORE SENDING ====== */
+function renderReview(){
+  const box = document.getElementById('reviewBox');
+  if(!box || !theme) return;
+  const ci = calendarStates['checkin'].selected, co = calendarStates['checkout'].selected;
+  const g2 = document.getElementById('guest2Fields').style.display === 'block'
+    ? document.getElementById('g2name').value.trim() : '';
+  const guests = [document.getElementById('g1name').value.trim(), g2].filter(Boolean).map(escapeHtml).join('<br>');
+  const list = chosenExtras();
+  const prepaid = extrasPrepaidTotal();
+  const row = (kpt, ken, v, step) =>
+    '<div class="r"><span class="k">' + L(kpt, ken) + '</span><span class="v">' + v +
+    '<span class="edit" onclick="goToStep(' + step + ')">' + L('Alterar', 'Edit') + '</span></span></div>';
+  let html = '';
+  html += row('Apartamento', 'Apartment', theme.display, 0);
+  html += row('Datas', 'Dates', (ci && co) ? formatDMY(ci) + ' \u2192 ' + formatDMY(co) + '<br>' + nightsLabel(nightsBetween()) : '', 1);
+  html += row('Hóspedes', 'Guests', guests, 2);
+  html += row('Estacionamento', 'Parking', parkingChoice ? 'TRI PARK \u00b7 R$' + (nightsBetween() * 40) : L('Não', 'No'), 4);
+  html += row('Extras', 'Extras',
+    list.length ? list.map(k => EXTRAS[k][LANG]).join('<br>') + (prepaid ? '<br>' + L('Total via PIX: R$', 'Total by PIX: R$') + prepaid : '') : L('Nenhum', 'None'), 4);
+  box.innerHTML = html;
+}
+
+/* ====== START UP ====== */
+function onLangChange(){
+  ['checkin', 'checkout'].forEach(f => { if(calendarStates[f]) renderCalendar(f); });
+  updateStaySummary();
+  updateHeader();
+  if(parkingChoice === true) chooseParking(true);
+  if(currentStep === 5) renderReview();
+}
+
+document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+wrapBilingual(document.body);
+new MutationObserver(muts => {
+  muts.forEach(m => m.addedNodes.forEach(n => { if(n.nodeType === 1) wrapBilingual(n.parentElement || n); }));
+}).observe(document.body, { childList:true, subtree:true });
+
+(function start(){
+  let saved = null;
+  try { saved = localStorage.getItem('logcentroLang'); } catch(e) {}
+  const nav = (navigator.language || 'pt').toLowerCase();
+  setLang(params.get('lang') || saved || (nav.startsWith('pt') ? 'pt' : 'en'));
+  /* A link with ?apt=903 or ?apt=1109 already knows the apartment: start at the dates. */
+  goToStep(apt ? 1 : 0);
+})();
 </script>
 </body>
 </html>
