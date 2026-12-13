@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>903 Hospitality Co</title>
+<meta name="claude:search" content="Bilingual direct booking website for two short stay apartments in central Curitiba, 903LogCentro and 1109LogCentro. Guests browse each apartment, book through an embedded booking engine, request extras such as breakfast packs and transfers, read arrival information and a city guide, and companies can enquire about corporate stays. Warm cream and charcoal design with serif italic headings, sage and terracotta accents and real apartment photography. A boutique hotel style property website.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F2EA,#16191C);--card:light-dark(#FCFAF5,#1E2226);--ink:light-dark(#22262A,#EEEEEC);--mute:light-dark(#5E625F,#B9BAB5);--line:light-dark(#E3DCCD,#33383D);--char:#1E2328;--off:#EEEEEC;--gold:#C3B27E;--gold2:light-dark(#9C8649,#CDBB84);--sage:#7E8E72;--tan:#C2AA86;--terra:#B4583D;--terra2:#E0B98C;--g903:#D0B274;--serif:"Cormorant Garamond",Georgia,serif;--sans:Poppins,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-style:italic;font-weight:500;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.2vw,48px)}h3{font-size:28px}
+a{color:inherit}p{margin:0 0 1em}.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+body.en .pt,body:not(.en) .en{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;border:1px solid currentColor;cursor:pointer;background:none;color:inherit}.btn.solid{background:var(--gold);border-color:var(--gold);color:#1E2328}.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.kick{font:500 13px var(--sans);color:var(--gold2);margin-bottom:10px;display:block}
+[data-view]{display:none}[data-view].on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--char);color:var(--off);border-bottom:1px solid #2E343A}
+header .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.mark{font:italic 500 25px var(--serif);text-decoration:none;white-space:nowrap}.mark b{font-weight:600;color:var(--gold)}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-size:13.5px;padding:10px 9px;border-radius:8px;color:#CFCFCB}nav a.on,nav a:hover{color:#fff;background:#2B3137}
+.lang{display:flex;border:1px solid #3D444B;border-radius:999px;padding:3px;flex:none}.lang button{background:none;border:0;color:#AFB0AC;font:500 13px var(--sans);min-width:44px;min-height:36px;border-radius:999px;cursor:pointer}.lang button.on{background:var(--gold);color:#1E2328}
+.hbook{flex:none}
+@media(max-width:860px){header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:8px 12px}nav{order:3;flex-basis:100%;margin:0 -8px 6px}.hbook{display:none}.mark{flex:1}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="mark" href="#inicio"><b>903</b> Hospitality Co</a>
+  <nav aria-label="Principal">
+   <a href="#inicio"><span class="pt">Início</span><span class="en">Home</span></a>
+   <a href="#apto-903">903LogCentro</a>
+   <a href="#apto-1109">1109LogCentro</a>
+   <a href="#extras">Extras</a>
+   <a href="#hospedes"><span class="pt">Para hóspedes</span><span class="en">Guest area</span></a>
+   <a href="#curitiba"><span class="pt">Curitiba</span><span class="en">Curitiba guide</span></a>
+   <a href="#empresas"><span class="pt">Empresas</span><span class="en">Corporate stays</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma"><button id="lpt" type="button">PT</button><button id="len" type="button">EN</button></div>
+  <a class="btn solid hbook" href="#reservar"><span class="pt">Reservar</span><span class="en">Book</span></a>
+ </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section data-view="inicio">
+<style>
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;background:#1E2328}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,27,.15) 20%,rgba(20,23,27,.86) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:clamp(36px,7vh,72px);width:100%}
+.hero h1{max-width:13ch;font-size:clamp(46px,7.5vw,88px)}
+.hero p{max-width:52ch;font-size:17px;color:#E8E6DF}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.hero .btn{color:#fff}
+.facts{display:flex;gap:clamp(18px,4vw,48px);flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22)}
+.facts div{font-size:13px;color:#D8D5CC}.facts b{display:block;font:italic 500 34px/1 var(--serif);color:var(--gold);margin-bottom:4px}
+</style>
+<div class="hero">
+ <img src="img/rooftop-dusk.jpg" alt="Terraço do LogCentro ao entardecer sobre Curitiba">
+ <div class="wrap">
+  <span class="kick" style="color:var(--gold)">Rua Treze de Maio 400, Centro, Curitiba</span>
+  <h1><span class="pt">Dois apartamentos. Um só padrão.</span><span class="en">Two apartments. One standard.</span></h1>
+  <p><span class="pt">O 903 e o 1109 ficam no LogCentro, de frente para o Passeio Público. Cuidados por nós, pessoalmente, do primeiro contato ao check out.</span><span class="en">903 and 1109 sit in the LogCentro building, opposite Passeio Público. Looked after by us, personally, from the first message to check out.</span></p>
+  <div class="row"><a class="btn solid" href="#reservar"><span class="pt">Ver disponibilidade</span><span class="en">Check availability</span></a><a class="btn" href="#apto-903"><span class="pt">Conhecer os apartamentos</span><span class="en">See the apartments</span></a></div>
+  <div class="facts">
+   <div><b><span class="pt">Centro</span><span class="en">Centre</span></b><span class="pt">de frente para o Passeio Público</span><span class="en">opposite Passeio Público</span></div>
+   <div><b><span class="pt">Cobertura</span><span class="en">Rooftop</span></b><span class="pt">piscina e terraço</span><span class="en">pool and terrace</span></div>
+   <div><b>24h</b><span class="pt">portaria no prédio</span><span class="en">door team on site</span></div>
+   <div><b>2</b><span class="pt">hóspedes por apartamento</span><span class="en">guests per apartment</span></div>
+  </div>
+ </div>
+</div>
+
+<style>
+.duo{padding:clamp(56px,9vw,104px) 0}
+.duo .head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end;margin-bottom:32px}.duo .head p{max-width:46ch;color:var(--mute);margin:0}
+.apts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.apt{border-radius:18px;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.apt.a903{background:linear-gradient(150deg,#6F806A,#B8A07E)}.apt.a1109{background:linear-gradient(150deg,#9E4630,#C9774F)}
+.apt img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.apt .in{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.apt h3{font-size:36px}.apt .sub{font-size:14px;opacity:.9;margin-bottom:14px}
+.apt ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:6px;font-size:15px}.apt li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7;margin-right:10px;vertical-align:middle}
+.apt .row{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}.apt .btn{color:#fff}.apt .btn.solid{background:#fff;border-color:#fff;color:#22262A}
+</style>
+<div class="duo wrap">
+ <div class="head"><div><span class="kick">LogCentro</span><h2><span class="pt">Escolha o seu</span><span class="en">Choose yours</span></h2></div>
+ <p><span class="pt">Mesmo prédio, mesma atenção. Dois jeitos diferentes de ficar em Curitiba.</span><span class="en">Same building, same attention. Two different ways to stay in Curitiba.</span></p></div>
+ <div class="apts">
+  <article class="apt a903"><img src="img/903-wide.jpg" alt="Estúdio do 903">
+   <div class="in"><h3>903LogCentro</h3><div class="sub"><span class="pt">Nono andar, varanda com vista para o Passeio Público</span><span class="en">Ninth floor, balcony overlooking Passeio Público</span></div>
+   <ul><li><span class="pt">Estúdio com sofá cama king size e colchão de qualidade</span><span class="en">Studio with a king size sofa bed and quality mattress</span></li><li><span class="pt">Mesa de trabalho para dois e internet rápida</span><span class="en">Desk for two and fast internet</span></li><li><span class="pt">Chuveiro potente</span><span class="en">Powerful shower</span></li></ul>
+   <div class="row"><a class="btn solid" href="#apto-903"><span class="pt">Ver o 903</span><span class="en">View 903</span></a><a class="btn" data-book="903" href="#"><span class="pt">Reservar</span><span class="en">Book</span></a></div></div>
+  </article>
+  <article class="apt a1109"><img src="img/1109-bed.jpg" alt="Quarto do 1109">
+   <div class="in"><h3>1109LogCentro</h3><div class="sub"><span class="pt">Décimo primeiro andar, quarto separado</span><span class="en">Eleventh floor, separate bedroom</span></div>
+   <ul><li><span class="pt">Cama queen e ar condicionado no quarto</span><span class="en">Queen bed and air conditioning in the bedroom</span></li><li><span class="pt">Espaço de trabalho e internet rápida</span><span class="en">Workspace and fast internet</span></li><li><span class="pt">Banheiro com box de vidro e chuveiro excelente</span><span class="en">Glass shower and an excellent water flow</span></li></ul>
+   <div class="row"><a class="btn solid" href="#apto-1109"><span class="pt">Ver o 1109</span><span class="en">View 1109</span></a><a class="btn" data-book="1109" href="#"><span class="pt">Reservar</span><span class="en">Book</span></a></div></div>
+  </article>
+ </div>
+</div>
+
+<style>
+.bld{background:var(--char);color:var(--off);padding:clamp(56px,9vw,104px) 0}
+.bld .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,64px);align-items:center}
+.bld p{color:#C9C9C4}.am{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:26px;font-size:15px}
+.am div{border-top:1px solid #3A4046;padding-top:12px}.am b{display:block;font:italic 500 22px var(--serif);color:var(--gold)}
+.pics{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;margin-top:clamp(28px,4vw,44px);height:clamp(420px,46vw,600px)}
+.pics figure{margin:0;position:relative;border-radius:14px;overflow:hidden}.pics figure:first-child{grid-row:span 2}
+.pics img{width:100%;height:100%;object-fit:cover;display:block}
+.pics figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;font:italic 500 19px var(--serif);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.bld .grid{display:block}.bld .am{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}.bld .intro{max-width:62ch}
+@media(max-width:820px){.pics{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:170px;height:auto}.pics figure:first-child{grid-column:span 2;grid-row:auto}}
+</style>
+<div class="bld"><div class="wrap grid">
+ <div><span class="kick" style="color:var(--gold)"><span class="pt">O prédio</span><span class="en">The building</span></span>
+  <h2><span class="pt">Um condomínio clube no centro da cidade</span><span class="en">A full service building in the city centre</span></h2>
+  <p><span class="pt">Os hóspedes usam tudo o que os moradores usam. Fachada histórica, interior novo.</span><span class="en">Guests use everything residents use. A historic facade with a new building behind it.</span></p>
+  <div class="am">
+   <div><b><span class="pt">Piscina</span><span class="en">Rooftop pool</span></b><span class="pt">raia de 20 metros na cobertura</span><span class="en">20 metre lane with a city view</span></div>
+   <div><b><span class="pt">Duas academias</span><span class="en">Two gyms</span></b><span class="pt">interna e ao ar livre</span><span class="en">indoor and outdoor</span></div>
+   <div><b>Coworking</b><span class="pt">dois espaços para trabalhar</span><span class="en">two spaces to work from</span></div>
+   <div><b><span class="pt">Terraço</span><span class="en">Roof terrace</span></b><span class="pt">lounge e churrasqueira, com reserva</span><span class="en">lounge and barbecue, by booking</span></div>
+   <div><b><span class="pt">Lavanderia</span><span class="en">Laundry</span></b><span class="pt">no décimo andar</span><span class="en">on the tenth floor</span></div>
+   <div><b>Market4u</b><span class="pt">mercadinho no térreo</span><span class="en">self service shop downstairs</span></div>
+  </div>
+ </div>
+ <div class="pics">
+  <figure><img src="img/pool.jpg" alt="Piscina na cobertura" loading="lazy"><figcaption><span class="pt">Piscina na cobertura</span><span class="en">Rooftop pool</span></figcaption></figure>
+  <figure><img src="img/terrace.jpg" alt="Terraço" loading="lazy"><figcaption><span class="pt">Terraço</span><span class="en">Roof terrace</span></figcaption></figure>
+  <figure><img src="img/gym.jpg" alt="Academia" loading="lazy"><figcaption><span class="pt">Academia</span><span class="en">Gym</span></figcaption></figure>
+  <figure><img src="img/facade.jpg" alt="Fachada histórica" loading="lazy"><figcaption><span class="pt">Fachada histórica</span><span class="en">Historic facade</span></figcaption></figure>
+  <figure><img src="img/rooftop-dusk.jpg" alt="Cobertura ao entardecer" loading="lazy"><figcaption><span class="pt">Fim de tarde na cobertura</span><span class="en">Dusk on the roof</span></figcaption></figure>
+ </div>
+</div></div>
+
+<style>.small{font-size:13px;color:var(--mute)}</style>
+
+<style>
+.keys{background:linear-gradient(140deg,#6F806A,#B8A07E 55%,#C9774F);color:#fff;padding:clamp(56px,8vw,96px) 0}
+.keys .k3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-top:28px}
+.keys .k3 div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:24px}.keys b{display:block;font:italic 500 32px var(--serif)}
+.sign{font:italic 500 22px var(--serif);margin-top:28px}
+</style>
+<div class="keys"><div class="wrap">
+ <span class="kick" style="color:#fff;opacity:.85">As Três Chaves</span>
+ <h2 style="max-width:20ch"><span class="pt">Hospitalidade de hotel cinco estrelas, em escala de casa</span><span class="en">Five star hotel hospitality, at the scale of a home</span></h2>
+ <p style="max-width:60ch"><span class="pt">Mais de quinze anos em hotelaria de luxo em Londres e Dublin estão por trás de cada detalhe daqui. Três valores guiam tudo o que fazemos.</span><span class="en">More than fifteen years in luxury hotels in London and Dublin sit behind every detail here. Three values guide everything we do.</span></p>
+ <div class="k3">
+  <div><b><span class="pt">Cuidado</span><span class="en">Care</span></b><span class="pt">Respondemos rápido e com atenção, como se você fosse o único hóspede.</span><span class="en">We reply quickly and properly, as if you were our only guest.</span></div>
+  <div><b><span class="pt">Curiosidade</span><span class="en">Curiosity</span></b><span class="pt">Queremos saber o que trouxe você a Curitiba, para indicar o que vale a pena.</span><span class="en">We want to know what brings you to Curitiba, so we can point you to what is worth it.</span></div>
+  <div><b><span class="pt">Limpeza</span><span class="en">Cleanliness</span></b><span class="pt">Cada entrada começa com um apartamento impecável. Sem exceção.</span><span class="en">Every arrival starts with a spotless apartment. No exceptions.</span></div>
+ </div>
+ <div class="sign">David, Marcelo e Treze Rex</div>
+</div></div>
+</section>
+
+<!-- ============ APARTMENT TEMPLATE (filled by script) ============ -->
+<style>
+.ap .top{padding:clamp(28px,5vw,56px) 0 18px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px}
+.gal img{flex:0 0 min(88%,720px);aspect-ratio:4/3;object-fit:cover;border-radius:16px;scroll-snap-align:start}
+.gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.apg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);padding:28px 0 clamp(56px,8vw,96px)}
+@media(max-width:900px){.apg{grid-template-columns:minmax(0,1fr)}}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin:22px 0 30px}
+.spec div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}.spec b{display:block;font:italic 500 21px var(--serif)}
+.list{columns:2 220px;gap:28px;padding:0;list-style:none;margin:0 0 28px}.list li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.honest{border-left:3px solid var(--gold);padding:14px 18px;background:var(--card);border-radius:0 12px 12px 0;font-size:15px;margin-bottom:28px}
+.book{position:sticky;top:90px;align-self:start;border-radius:18px;padding:26px;color:#fff}
+.book.a903{background:linear-gradient(160deg,#6F806A,#B8A07E)}.book.a1109{background:linear-gradient(160deg,#9E4630,#C9774F)}
+.book h3{font-size:32px}.book dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:14px 0 20px}.book dt{opacity:.8}.book dd{margin:0;font-weight:500}
+.book .btn{width:100%;margin-bottom:10px;color:#fff}.book .btn.solid{background:#fff;border-color:#fff;color:#22262A}
+.book .note{font-size:12.5px;opacity:.88;margin:6px 0 0}
+.hwidget:empty{display:none}.hwidget{background:#fff;border-radius:12px;padding:8px;margin-bottom:12px;color:#22262A}
+</style>
+<section data-view="apto-903" class="ap" id="v903"></section>
+<section data-view="apto-1109" class="ap" id="v1109"></section>
+
+<!-- ============ BOOK CHOOSER ============ -->
+<section data-view="reservar">
+<style>.choose{padding:clamp(40px,7vw,88px) 0}.choose .apts{margin-top:28px}</style>
+<div class="choose wrap">
+ <span class="kick"><span class="pt">Reserva direta</span><span class="en">Book direct</span></span>
+ <h1><span class="pt">Qual apartamento?</span><span class="en">Which apartment?</span></h1>
+ <p style="max-width:62ch;color:var(--mute)"><span class="pt">Calendário e preços ao vivo e pagamento seguro. Você fala direto conosco do início ao fim.</span><span class="en">Live calendar and prices and secure payment. You deal directly with us from start to finish.</span></p>
+ <div class="apts">
+  <article class="apt a903"><img src="img/903-studio.jpg" alt="Estúdio do 903"><div class="in"><h3>903LogCentro</h3><div class="sub"><span class="pt">Estúdio com varanda e vista</span><span class="en">Studio with balcony and view</span></div><div class="row"><a class="btn solid" data-book="903" href="#"><span class="pt">Ver datas e reservar</span><span class="en">See dates and book</span></a></div></div></article>
+  <article class="apt a1109"><img src="img/1109-kitchen.jpg" alt="Cozinha do 1109"><div class="in"><h3>1109LogCentro</h3><div class="sub"><span class="pt">Quarto separado, design terracota</span><span class="en">Separate bedroom, terracotta design</span></div><div class="row"><a class="btn solid" data-book="1109" href="#"><span class="pt">Ver datas e reservar</span><span class="en">See dates and book</span></a></div></div></article>
+ </div>
+</div>
+</section>
+
+<!-- ============ EXTRAS ============ -->
+<section data-view="extras">
+<style>
+.ex{padding:clamp(40px,7vw,88px) 0}
+.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:30px 0}
+.xi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.xi h3{font-size:27px;margin-bottom:4px}.xi .pr{font:italic 500 30px var(--serif);color:var(--gold2)}.xi .pr small{font:400 13px var(--sans);color:var(--mute);margin-left:6px}
+.xi p{font-size:14.5px;color:var(--mute);margin:10px 0 16px}
+.qty{margin-top:auto;display:flex;align-items:center;gap:10px}.qty button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}.qty output{min-width:24px;text-align:center;font-weight:500}
+.xi.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:500}
+input,select,textarea{font:16px var(--sans);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}.full{grid-column:1/-1}
+.panel{background:var(--char);color:var(--off);border-radius:18px;padding:clamp(22px,4vw,36px)}
+.panel label{color:#DAD8D2}.panel input,.panel select,.panel textarea{background:#262C32;border-color:#3A4249;color:#fff}
+.out{display:none;margin-top:18px}.out.on{display:block}.out pre{white-space:pre-wrap;background:#262C32;border-radius:12px;padding:16px;font:14px/1.6 var(--sans);margin:0 0 12px}
+.out .row{display:flex;gap:10px;flex-wrap:wrap}.out .btn{color:var(--off)}
+</style>
+<div class="ex wrap">
+ <span class="kick">Extras</span>
+ <h1><span class="pt">Pequenos luxos, preparados antes de você chegar</span><span class="en">Small luxuries, ready before you arrive</span></h1>
+ <p style="max-width:62ch;color:var(--mute)"><span class="pt">Escolha o que quiser, envie o pedido e confirmamos o valor e os detalhes com você. O pedido fica garantido após o pagamento por PIX; enviamos os dados quando confirmarmos.</span><span class="en">Choose what you like, send the request and we confirm the price and details with you. An order is secured once paid by PIX; we send the details when we confirm.</span></p>
+ <div class="exg" id="exg"></div>
+ <div class="panel">
+  <h2 style="font-size:34px"><span class="pt">Seu pedido</span><span class="en">Your request</span></h2>
+  <form id="xf" class="form" novalidate>
+   <label><span class="pt">Nome</span><span class="en">Name</span><input name="nome" required autocomplete="name"></label>
+   <label><span class="pt">Apartamento</span><span class="en">Apartment</span><select name="apt"><option>903LogCentro</option><option>1109LogCentro</option></select></label>
+   <label><span class="pt">Chegada</span><span class="en">Arrival</span><input type="date" name="ini"></label>
+   <label><span class="pt">Saída</span><span class="en">Departure</span><input type="date" name="fim"></label>
+   <label class="full"><span class="pt">Observações (horário do voo, preferências)</span><span class="en">Notes (flight time, preferences)</span><textarea name="obs"></textarea></label>
+   <div class="full"><button class="btn solid" type="submit"><span class="pt">Preparar pedido</span><span class="en">Prepare request</span></button> <span id="xsum" class="small" style="color:#BDBCB6;margin-left:8px"></span></div>
+  </form>
+  <div class="out" id="xo"><pre id="xt"></pre><div class="row" id="xa"></div><p class="small" id="xh" style="color:#BDBCB6;margin-top:10px"></p></div>
+ </div>
+</div>
+</section>
+
+<!-- ============ GUESTS ============ -->
+<section data-view="hospedes">
+<style>
+.gu{padding:clamp(40px,7vw,88px) 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:30px 0 48px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}.st .n{font:italic 500 40px/1 var(--serif);color:var(--gold2)}
+.st h3{font-size:25px;margin:8px 0}.st p{font-size:14.5px;color:var(--mute);margin:0 0 14px}
+.acc details{border-top:1px solid var(--line)}.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;padding:18px 0;font:italic 500 24px var(--serif);display:flex;justify-content:space-between;gap:12px;min-height:44px}.acc summary::after{content:"+";font:300 24px var(--sans);color:var(--gold2)}.acc details[open] summary::after{content:"\2212"}
+.acc .bd{padding:0 0 20px;max-width:72ch;font-size:15.5px}.acc ul{padding-left:20px;margin:0}
+.acc li{margin-bottom:6px}
+</style>
+<div class="gu wrap">
+ <span class="kick"><span class="pt">Para hóspedes</span><span class="en">Guest area</span></span>
+ <h1><span class="pt">Tudo para uma chegada tranquila</span><span class="en">Everything for an easy arrival</span></h1>
+ <div class="steps">
+  <div class="st"><div class="n">1</div><h3><span class="pt">Registro</span><span class="en">Register</span></h3><p><span class="pt">Pela segurança do prédio, todos os hóspedes preenchem um formulário curto com foto do documento antes da chegada. É também onde você reserva a vaga de estacionamento.</span><span class="en">For building security, every guest completes a short form with a photo of their ID before arrival. It is also where you book parking.</span></p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn solid" data-checkin="903" href="#">903</a><a class="btn solid" data-checkin="1109" href="#">1109</a></div></div>
+  <div class="st"><div class="n">2</div><h3><span class="pt">Chegada</span><span class="en">Arrive</span></h3><p><span class="pt">Rua Treze de Maio 400. O prédio tem fachada histórica: use a porta da direita e chame a portaria pelo interfone. A equipe já espera hóspedes registrados.</span><span class="en">Rua Treze de Maio 400. The building has a historic facade: use the right hand door and call the door team on the intercom. They will be expecting you once you are registered.</span></p></div>
+  <div class="st"><div class="n">3</div><h3><span class="pt">Aproveite</span><span class="en">Settle in</span></h3><p><span class="pt">Entrada a partir das 15:00, saída até 11:00. Os dados do wifi e o manual da casa chegam junto com a sua confirmação de reserva.</span><span class="en">Check in from 15:00, check out by 11:00. Wifi details and the house manual arrive with your booking confirmation.</span></p></div>
+ </div>
+ <div class="acc">
+  <details open><summary><span class="pt">Estacionamento</span><span class="en">Parking</span></summary><div class="bd"><span class="pt">O Tri Park fica bem em frente, do outro lado da rua, aberto 24 horas. Reserve sua vaga pelo formulário de registro; o pagamento é por PIX.</span><span class="en">Tri Park is directly across the street and open 24 hours. Book your space through the registration form; payment is by PIX.</span></div></details>
+  <details><summary><span class="pt">Visitas</span><span class="en">Visitors</span></summary><div class="bd"><span class="pt">Você pode receber visitas. A portaria pode pedir documento e registrar o visitante, depois liga para o telefone do apartamento para você aprovar. Aprovado, o visitante é levado ao elevador. A decisão final é sempre da portaria.</span><span class="en">You are welcome to have visitors. The door team may ask for ID and register them, then call the apartment phone for you to approve. Once approved, your visitor is shown to the lift. The door team always has the final say.</span></div></details>
+  <details><summary><span class="pt">Pets</span><span class="en">Pets</span></summary><div class="bd"><ul><li><span class="pt">Aceitamos um cachorro por reserva, conforme o porte. Avise com antecedência.</span><span class="en">We welcome one dog per booking, depending on size. Please tell us in advance.</span></li><li><span class="pt">Pedimos a assinatura de um termo de pet, e pode haver caução.</span><span class="en">We ask you to sign a pet agreement, and a security deposit may apply.</span></li><li><span class="pt">O pet nunca fica sozinho no apartamento e não sobe nos móveis ou na cama.</span><span class="en">Pets are never left alone in the apartment and stay off furniture and beds.</span></li><li><span class="pt">Traga cama, potes e itens do pet.</span><span class="en">Please bring your dog's bed, bowls and essentials.</span></li></ul></div></details>
+  <details><summary><span class="pt">Regras da casa</span><span class="en">House rules</span></summary><div class="bd"><ul><li><span class="pt">Proibido fumar</span><span class="en">No smoking</span></li><li><span class="pt">Sem festas ou eventos</span><span class="en">No parties or events</span></li><li><span class="pt">Silêncio das 22:00 às 08:00</span><span class="en">Quiet hours from 22:00 to 08:00</span></li><li><span class="pt">Máximo de dois hóspedes por apartamento</span><span class="en">Maximum two guests per apartment</span></li></ul></div></details>
+  <details><summary><span class="pt">Bom saber</span><span class="en">Good to know</span></summary><div class="bd"><ul><li><span class="pt">Tomadas brancas são 110v e vermelhas são 220v.</span><span class="en">White sockets are 110v and red sockets are 220v.</span></li><li><span class="pt">Não há secador de cabelo nos apartamentos. Os produtos de banho são básicos.</span><span class="en">There is no hair dryer in the apartments. Toiletries are standard.</span></li><li><span class="pt">Por segurança não deixamos ferro de passar no apartamento. Sob pedido, deixamos um na portaria para uso apenas na lavanderia do décimo andar.</span><span class="en">For safety there is no iron in the apartment. On request we leave one with the door team, for use only in the tenth floor laundry room.</span></li><li><span class="pt">Pode guardar a bagagem depois do check out, sob pedido.</span><span class="en">Luggage can be stored after check out, on request.</span></li></ul></div></details>
+  <details><summary><span class="pt">Antes de sair</span><span class="en">Before you leave</span></summary><div class="bd"><ul><li><span class="pt">Deixe as toalhas usadas no banheiro, sem dobrar.</span><span class="en">Leave used towels in the bathroom, no need to fold.</span></li><li><span class="pt">Apague as luzes e desligue o ar condicionado.</span><span class="en">Switch off the lights and air conditioning.</span></li><li><span class="pt">Leve o lixo à área de descarte.</span><span class="en">Take the rubbish to the disposal area.</span></li><li><span class="pt">Feche bem a porta ao sair.</span><span class="en">Make sure the door is locked behind you.</span></li></ul></div></details>
+  <details><summary><span class="pt">Emergências</span><span class="en">Emergencies</span></summary><div class="bd"><ul><li><span class="pt">Polícia 190, SAMU (ambulância) 192, Bombeiros 193</span><span class="en">Police 190, ambulance (SAMU) 192, fire brigade 193</span></li><li><span class="pt">A portaria funciona 24 horas.</span><span class="en">The door team is on duty 24 hours.</span></li><li><span class="pt">Para tudo o mais, fale conosco pelas mensagens da sua reserva.</span><span class="en">For anything else, message us through your booking.</span></li></ul></div></details>
+ </div>
+</div>
+</section>
+
+<!-- ============ CURITIBA ============ -->
+<section data-view="curitiba">
+<style>
+.cu{padding:clamp(40px,7vw,88px) 0}
+.cug{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:30px}
+.pl{border-radius:16px;padding:0;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column}
+.pl img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:transform .4s}.pl:hover img{transform:scale(1.03)}
+.pl .in{display:flex;flex-direction:column;padding:18px 20px 20px;flex:1}.pl .t{font-size:12.5px;font-weight:500;color:var(--gold2)}
+.pl .h3{font:italic 500 27px/1.1 var(--serif);margin:6px 0 8px}.pl .p{font-size:14.5px;color:var(--mute)}
+.pl .more{margin-top:14px;font-size:13.5px;font-weight:500;color:var(--gold2)}
+.pl.fav{background:var(--char);color:var(--off);border-color:var(--char)}.pl.fav .p{color:#C9C9C4}.pl.fav .t,.pl.fav .more{color:var(--gold)}
+#mo{position:fixed;inset:0;z-index:50;background:rgba(15,17,20,.72);display:none;align-items:center;justify-content:center;padding:16px}#mo.on{display:flex}
+#mo .box{background:var(--card);color:var(--ink);border-radius:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto;position:relative}
+#moi{width:100%;aspect-ratio:16/9;max-height:46vh;object-fit:cover;display:block}
+#mo .bd{padding:22px clamp(20px,4vw,32px) 26px}#mo h2{font-size:clamp(30px,4vw,40px);margin:4px 0 12px}
+#mo dl{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px 16px;margin:18px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}#mo dt{font-weight:500;color:var(--gold2)}#mo dd{margin:0}
+#moc{font-size:12px;color:var(--mute)}#mo .note{font-size:13px;color:var(--mute);margin:0 0 8px}
+#mox{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,23,27,.7);color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:520px){#mo dl{grid-template-columns:minmax(0,1fr)}#mo dt{margin-top:6px}}
+</style>
+<div class="cu wrap">
+ <span class="kick">Curitiba</span>
+ <h1><span class="pt">A cidade, do nosso jeito</span><span class="en">The city, our way</span></h1>
+ <p style="max-width:60ch;color:var(--mute)"><span class="pt">Os lugares que indicamos aos nossos hóspedes, começando pela porta do prédio. Toque em cada um para ver fotos, horários e como chegar.</span><span class="en">The places we recommend to our guests, starting at the front door. Tap any of them for a photo, opening times and directions.</span></p>
+ <div class="cug" id="cug"></div>
+</div>
+<div id="mo" role="dialog" aria-modal="true" aria-labelledby="mon"><div class="box">
+ <button type="button" id="mox" aria-label="Fechar">&times;</button>
+ <img id="moi" src="" alt="">
+ <div class="bd"><span class="kick" id="mot"></span><h2 id="mon"></h2><p id="moa"></p>
+  <dl><dt><span class="pt">Horários</span><span class="en">Opening times</span></dt><dd id="moh"></dd><dt><span class="pt">Onde fica</span><span class="en">Where</span></dt><dd id="mow"></dd></dl>
+  <p class="note"><span class="pt">Horários podem mudar em feriados e eventos. Confirme antes de sair.</span><span class="en">Times can change on public holidays and during events. Please check before you go.</span></p>
+  <p id="moc"></p></div>
+</div></div>
+</section>
+
+<!-- ============ CORPORATE ============ -->
+<section data-view="empresas">
+<style>
+.co{padding:clamp(40px,7vw,88px) 0}.cog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+@media(max-width:860px){.cog{grid-template-columns:minmax(0,1fr)}}
+.why{display:grid;gap:14px;margin-top:24px}.why div{border-top:1px solid var(--line);padding-top:12px;font-size:15px}.why b{display:block;font:italic 500 23px var(--serif)}
+.coimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-top:24px}
+</style>
+<div class="co wrap cog">
+ <div>
+  <span class="kick"><span class="pt">Empresas</span><span class="en">Corporate stays</span></span>
+  <h1><span class="pt">Uma base confiável para quem vem a trabalho</span><span class="en">A dependable base for people travelling for work</span></h1>
+  <p style="color:var(--mute)"><span class="pt">Para empresas que trazem equipes a Curitiba com frequência. Um só contato, dois apartamentos no mesmo prédio e o mesmo padrão em cada estadia.</span><span class="en">For companies that bring people to Curitiba regularly. One point of contact, two apartments in the same building and the same standard on every stay.</span></p>
+  <div class="why">
+   <div><b><span class="pt">Pronto para trabalhar</span><span class="en">Ready to work</span></b><span class="pt">Internet rápida, mesa de trabalho e dois espaços de coworking no prédio.</span><span class="en">Fast internet, a proper desk and two coworking spaces in the building.</span></div>
+   <div><b><span class="pt">Chegada sem atrito</span><span class="en">Frictionless arrival</span></b><span class="pt">Portaria 24 horas e registro feito antes da chegada.</span><span class="en">A 24 hour door team and registration done before arrival.</span></div>
+   <div><b><span class="pt">Localização central</span><span class="en">Central location</span></b><span class="pt">Centro da cidade, de frente para o Passeio Público.</span><span class="en">The city centre, opposite Passeio Público.</span></div>
+   <div><b><span class="pt">Extras sob medida</span><span class="en">Extras on request</span></b><span class="pt">Café da manhã, traslado do aeroporto e geladeira abastecida.</span><span class="en">Breakfast, airport transfer and a stocked fridge.</span></div>
+  </div>
+  <img class="coimg" src="img/903-studio.jpg" alt="Mesa de trabalho do 903">
+ </div>
+ <div class="panel">
+  <h2 style="font-size:34px"><span class="pt">Peça uma proposta</span><span class="en">Ask for a proposal</span></h2>
+  <p class="small" style="color:#BDBCB6"><span class="pt">Conte o que sua equipe precisa e respondemos com uma proposta.</span><span class="en">Tell us what your team needs and we will come back with a proposal.</span></p>
+  <form id="cf" class="form" novalidate>
+   <label><span class="pt">Empresa</span><span class="en">Company</span><input name="emp" required autocomplete="organization"></label>
+   <label><span class="pt">Seu nome</span><span class="en">Your name</span><input name="nome" required autocomplete="name"></label>
+   <label><span class="pt">Email</span><span class="en">Email</span><input type="email" name="mail" autocomplete="email"></label>
+   <label><span class="pt">Telefone</span><span class="en">Phone</span><input type="tel" name="tel" autocomplete="tel"></label>
+   <label><span class="pt">Frequência</span><span class="en">How often</span><select name="freq"><option value="1">Uma estadia / One stay</option><option value="2">Todo mês / Every month</option><option value="3">Algumas vezes por ano / A few times a year</option></select></label>
+   <label><span class="pt">Pessoas por viagem</span><span class="en">People per trip</span><input type="number" name="pax" min="1" value="1"></label>
+   <label class="full"><span class="pt">Detalhes</span><span class="en">Details</span><textarea name="obs"></textarea></label>
+   <div class="full"><button class="btn solid" type="submit"><span class="pt">Preparar mensagem</span><span class="en">Prepare message</span></button></div>
+  </form>
+  <div class="out" id="co"><pre id="ct"></pre><div class="row" id="ca"></div><p class="small" id="ch" style="color:#BDBCB6;margin-top:10px"></p></div>
+ </div>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:var(--char);color:#C9C9C4;padding:48px 0 36px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
+footer .mark{color:var(--off);font-size:28px}footer a{text-decoration:none;display:block;padding:4px 0}footer a:hover{color:#fff}
+footer .base{grid-column:1/-1;border-top:1px solid #343A40;padding-top:18px;font-size:12.5px;color:#8E8F8A}
+</style>
+<footer>
+ <div class="wrap">
+  <div><a class="mark" href="#inicio"><b style="color:var(--gold)">903</b> Hospitality Co</a><p style="margin-top:8px">Rua Treze de Maio 400<br>Centro, Curitiba, PR</p></div>
+  <div><a href="#apto-903">903LogCentro</a><a href="#apto-1109">1109LogCentro</a><a href="#reservar"><span class="pt">Reservar</span><span class="en">Book</span></a></div>
+  <div><a href="#extras">Extras</a><a href="#hospedes"><span class="pt">Para hóspedes</span><span class="en">Guest area</span></a><a href="#curitiba">Curitiba</a><a href="#empresas"><span class="pt">Empresas</span><span class="en">Corporate stays</span></a></div>
+  <div><a href="https://www.instagram.com/903logcentro/">Instagram @903logcentro</a></div>
+  <div class="base">David, Marcelo e Treze Rex. <span class="pt">Cuidado, Curiosidade, Limpeza.</span><span class="en">Care, Curiosity, Cleanliness.</span></div>
+ </div>
+</footer>
+
+<script>
+{
+/* ===== SETTINGS: edit these lines only ===== */
+const CFG={
+ whatsapp:'',  /* your WhatsApp number in international format, digits only, e.g. 5541999999999. Leave empty to hide the WhatsApp button */
+ book:{'903':'https://903logcentro.hospitable.rentals/property/vista-incrivel-no-centro-ideal-para-home-office#availability','1109':'https://903logcentro.hospitable.rentals/property/conforto-estilo-no-centro#availability'},
+ checkin:'https://davidodonovan81-sudo.github.io/903logcentro/checkin/?apt='
+};
+/* ========================================== */
+const B=o=>`<span class="pt">${o.pt}</span><span class="en">${o.en}</span>`;
+const $=s=>document.querySelector(s);
+
+/* apartments */
+const AP={
+ '903':{cls:'a903',name:'903LogCentro',lt:{pt:'Vista Incrível no Centro',en:'Amazing Views in the City Centre'},
+  imgs:[['903-wide.jpg','Estúdio do 903'],['903-studio.jpg','Cama king aberta'],['903-work.jpg','Mesa de trabalho e cozinha'],['903-shower.jpg','Chuveiro'],['903-view.jpg','Vista da varanda']],
+  intro:{pt:'Um estúdio claro no nono andar, com varanda privativa de frente para o Passeio Público. Pensado para quem quer silêncio, uma boa noite de sono e espaço para trabalhar.',en:'A bright ninth floor studio with a private balcony facing Passeio Público. Made for people who want quiet, a good night’s sleep and room to work.'},
+  spec:[[{pt:'2 hóspedes',en:'2 guests'},{pt:'máximo',en:'maximum'}],[{pt:'Estúdio',en:'Studio'},{pt:'nono andar',en:'ninth floor'}],[{pt:'Varanda',en:'Balcony'},{pt:'vista do parque',en:'park view'}],[{pt:'Sofá cama king',en:'King sofa bed'},{pt:'colchão separado',en:'separate mattress'}]],
+  list:[{pt:'Internet rápida',en:'Fast internet'},{pt:'Mesa de trabalho para dois',en:'Desk for two'},{pt:'Smart TV',en:'Smart TV'},{pt:'Chuveiro grande e potente',en:'Large, powerful shower'},{pt:'Ducha higiênica',en:'Bidet shower'},{pt:'Geladeira com filtro de água',en:'Fridge and water filter'},{pt:'Microondas e chaleira elétrica',en:'Microwave and electric kettle'},{pt:'Cooktop elétrico de uma boca',en:'Single electric hob'},{pt:'Cafeteira italiana Bialetti',en:'Bialetti stovetop coffee maker'},{pt:'Louça e talheres para quatro',en:'Crockery and cutlery for four'},{pt:'Armários e gavetas',en:'Wardrobe and drawers'},{pt:'Roupa de cama e toalhas',en:'Bed linen and towels'}],
+  honest:{pt:'Para ser claro: a cama principal é um sofá cama king size na sala, montado com um colchão de qualidade separado. Se você prefere um quarto separado, o 1109 é a melhor escolha.',en:'To be clear: the main bed is a king size sofa bed in the living area, made up with a separate quality mattress. If you would rather have a separate bedroom, 1109 is the better fit.'}},
+ '1109':{cls:'a1109',name:'1109LogCentro',lt:{pt:'Conforto e Estilo no Centro',en:'Comfort and Style in the City Centre'},
+  imgs:[['1109-bed.jpg','Quarto'],['1109-kitchen.jpg','Cozinha'],['1109-bath.jpg','Banheiro'],['pool.jpg','Piscina'],['rooftop-dusk.jpg','Terraço']],
+  intro:{pt:'Um apartamento moderno no décimo primeiro andar, com quarto separado e detalhes em terracota. Serve tão bem para uma viagem de trabalho quanto para alguns dias de folga.',en:'A modern eleventh floor apartment with a separate bedroom and terracotta details. Equally suited to a work trip or a few days off.'},
+  spec:[[{pt:'2 hóspedes',en:'2 guests'},{pt:'máximo',en:'maximum'}],[{pt:'Quarto separado',en:'Separate bedroom'},{pt:'décimo primeiro andar',en:'eleventh floor'}],[{pt:'Cama queen',en:'Queen bed'},{pt:'com ar condicionado',en:'with air conditioning'}],[{pt:'Varanda',en:'Balcony'},{pt:'no quarto',en:'off the bedroom'}]],
+  list:[{pt:'Internet rápida',en:'Fast internet'},{pt:'Espaço de trabalho',en:'Workspace'},{pt:'Smart TV',en:'Smart TV'},{pt:'Box de vidro e chuveiro excelente',en:'Glass shower with excellent pressure'},{pt:'Ducha higiênica',en:'Bidet shower'},{pt:'Geladeira de tamanho normal',en:'Full size fridge'},{pt:'Microondas',en:'Microwave'},{pt:'Mesa de jantar para dois',en:'Dining table for two'},{pt:'Guarda roupa embutido',en:'Built in wardrobe'},{pt:'Ar condicionado no quarto',en:'Bedroom air conditioning'},{pt:'Roupa de cama e toalhas',en:'Bed linen and towels'},{pt:'Cozinha equipada',en:'Equipped kitchen'}],
+  honest:{pt:'Um aviso honesto: é um apartamento compacto, pensado para até duas pessoas. Não há secador de cabelo, e os produtos de banho são básicos.',en:'An honest note: this is a compact apartment designed for up to two people. There is no hair dryer, and toiletries are standard.'}}
+};
+
+
+for(const id in AP){const a=AP[id];
+ $('#v'+id).innerHTML=`<div class="wrap"><div class="top"><span class="kick">${B(a.lt)}</span><h1>${a.name}</h1></div>
+ <div class="gal" id="g${id}">${a.imgs.map(i=>`<img src="img/${i[0]}" alt="${i[1]}" loading="lazy">`).join('')}</div>
+ <div class="gnav"><button class="rnav-b" type="button" data-g="${id}" data-d="-1" aria-label="Anterior" style="width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer">&#8249;</button><button type="button" data-g="${id}" data-d="1" aria-label="Próximo" style="width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer">&#8250;</button></div>
+ <div class="apg"><div>
+  <p style="font-size:18px">${B(a.intro)}</p>
+  <div class="spec">${a.spec.map(s=>`<div><b>${B(s[0])}</b>${B(s[1])}</div>`).join('')}</div>
+  <h2 style="font-size:34px">${B({pt:'No apartamento',en:'In the apartment'})}</h2>
+  <ul class="list">${a.list.map(l=>`<li>${B(l)}</li>`).join('')}</ul>
+  <div class="honest">${B(a.honest)}</div>
+  <h2 style="font-size:34px">${B({pt:'No prédio',en:'In the building'})}</h2>
+  <ul class="list"><li>${B({pt:'Piscina na cobertura',en:'Rooftop pool'})}</li><li>${B({pt:'Duas academias',en:'Two gyms'})}</li><li>${B({pt:'Dois espaços de coworking',en:'Two coworking spaces'})}</li><li>${B({pt:'Lounge e churrasqueira no terraço',en:'Roof lounge and barbecue'})}</li><li>${B({pt:'Lavanderia compartilhada',en:'Shared laundry room'})}</li><li>${B({pt:'Portaria 24 horas',en:'24 hour door team'})}</li></ul>
+ </div>
+ <aside class="book ${a.cls}" id="reserve-${id}">
+  <h3>${B({pt:'Reserve direto',en:'Book direct'})}</h3>
+  <dl><dt>${B({pt:'Entrada',en:'Check in'})}</dt><dd>${B({pt:'a partir das 15:00',en:'from 15:00'})}</dd><dt>${B({pt:'Saída',en:'Check out'})}</dt><dd>${B({pt:'até 11:00',en:'by 11:00'})}</dd><dt>${B({pt:'Hóspedes',en:'Guests'})}</dt><dd>${B({pt:'até 2',en:'up to 2'})}</dd><dt>Pets</dt><dd>${B({pt:'cães, sob consulta',en:'dogs, on request'})}</dd></dl>
+  <div class="hwidget" id="hw${id}"></div>
+  <a class="btn solid" data-book="${id}" href="#">${B({pt:'Ver datas, preços e reservar',en:'See dates, prices and book'})}</a>
+  <a class="btn" href="#extras">${B({pt:'Adicionar extras',en:'Add extras'})}</a>
+  <p class="note">${B({pt:'Calendário ao vivo e pagamento seguro.',en:'Live calendar and secure payment.'})}</p>
+ </aside></div></div>`;
+}
+
+/* extras */
+const EX=[
+ {id:'ess',t:{pt:'Essentials',en:'Essentials'},d:{pt:'Um hóspede, uma manhã. Pão, presunto, queijo e suco de laranja, esperando na geladeira.',en:'One guest, one morning. Bread, ham, cheese and orange juice, waiting in the fridge.'}},
+ {id:'cwb',t:{pt:'The Curitiba Breakfast',en:'The Curitiba Breakfast'},d:{pt:'Dois hóspedes, até duas manhãs. Pão, presunto e queijo, manteiga, frutas da estação, granola e iogurte, suco, ovos e café moído.',en:'Two guests, up to two mornings. Bread, ham and cheese, butter, seasonal fruit, granola and yoghurt, juice, eggs and ground coffee.'}},
+ {id:'trf',t:{pt:'Traslado privativo',en:'Private transfer'},d:{pt:'Motorista de confiança entre o aeroporto e o prédio. Somente ida e volta.',en:'A trusted driver between the airport and the building. Round trips only.'}},
+ {id:'eci',t:{pt:'Entrada antecipada',en:'Early check in'},d:{pt:'Sujeito à disponibilidade da noite anterior.',en:'Depends on whether the night before is free.'}},
+ {id:'lco',t:{pt:'Saída tardia',en:'Late check out'},d:{pt:'Sujeito à próxima reserva. Se não for possível, guardamos sua bagagem.',en:'Depends on the next booking. If it is not possible, we can store your luggage.'}},
+ {id:'fri',t:{pt:'Geladeira abastecida',en:'Fridge extras'},d:{pt:'Bebidas e itens avulsos. Você paga só pelo que consumir, por PIX.',en:'Drinks and individual items. Pay only for what you use, by PIX.'}},
+ {id:'cro',t:{pt:'Crochê feito à mão',en:'Handmade crochet'},d:{pt:'Peças únicas feitas à mão em Curitiba, exclusivas do 903 e do 1109.',en:'One off pieces handmade in Curitiba, exclusive to 903 and 1109.'}}
+];
+const Q={};
+$('#exg').innerHTML=EX.map(x=>`<div class="xi" id="x-${x.id}"><h3>${B(x.t)}</h3><div class="pr" style="font-size:20px">${B({pt:'valor confirmado no pedido',en:'price confirmed on request'})}</div><p>${B(x.d)}</p><div class="qty"><button type="button" data-x="${x.id}" data-d="-1" aria-label="Menos">&minus;</button><output id="q-${x.id}">0</output><button type="button" data-x="${x.id}" data-d="1" aria-label="Mais">+</button></div></div>`).join('');
+
+const lang=()=>document.body.classList.contains('en')?'en':'pt';
+const sum=()=>{let n=0;for(const x of EX)n+=Q[x.id]||0;
+ $('#xsum').textContent=n?(lang()=='pt'?`${n} item(ns) escolhido(s)`:`${n} item(s) chosen`):''};
+
+const share=(txt,pre,acts,hint,box)=>{
+ pre.textContent=txt;const L=lang();
+ let h=`<button type="button" class="btn solid cp">${L=='pt'?'Copiar mensagem':'Copy message'}</button>`;
+ if(CFG.whatsapp)h+=`<a class="btn" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}">${L=='pt'?'Enviar no WhatsApp':'Send on WhatsApp'}</a>`;
+ acts.innerHTML=h;
+ hint.textContent=CFG.whatsapp?(L=='pt'?'Abra no WhatsApp ou copie e envie nas mensagens da sua reserva.':'Open it in WhatsApp, or copy it into your booking messages.'):(L=='pt'?'Copie e envie nas mensagens da sua reserva. Respondemos rapidamente.':'Copy it and send it through your booking messages. We reply quickly.');
+ acts.querySelector('.cp').onclick=e=>{navigator.clipboard.writeText(txt).then(()=>{e.target.textContent=L=='pt'?'Copiado':'Copied'}).catch(()=>{e.target.textContent=L=='pt'?'Selecione o texto acima':'Select the text above'})};
+ box.classList.add('on');box.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+
+$('#xf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),L=lang();
+ const items=EX.filter(x=>Q[x.id]).map(x=>`${Q[x.id]} x ${x.t[L]}`);
+ if(!items.length){$('#xsum').textContent=L=='pt'?'Escolha pelo menos um extra acima.':'Choose at least one extra above.';return}
+ const txt=(L=='pt'?`Olá David, aqui é ${f.get('nome')||'...'}.\nApartamento: ${f.get('apt')}\nDatas: ${f.get('ini')&&f.get('fim')?f.get('ini')+' a '+f.get('fim'):'a confirmar'}\n\nGostaria de pedir:\n`:`Hello David, this is ${f.get('nome')||'...'}.\nApartment: ${f.get('apt')}\nDates: ${f.get('ini')&&f.get('fim')?f.get('ini')+' to '+f.get('fim'):'to be confirmed'}\n\nI would like to request:\n`)+items.map(i=>'  '+i).join('\n')+(f.get('obs')?`\n\n${L=='pt'?'Observações':'Notes'}: ${f.get('obs')}`:'');
+ share(txt,$('#xt'),$('#xa'),$('#xh'),$('#xo'))});
+
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),L=lang(),fr=e.target.freq.selectedOptions[0].text.split(' / ')[L=='pt'?0:1];
+ const txt=L=='pt'?`Olá David, aqui é ${f.get('nome')||'...'}, da ${f.get('emp')||'...'}.\nTemos interesse em estadias corporativas no LogCentro.\nFrequência: ${fr}\nPessoas por viagem: ${f.get('pax')}\nEmail: ${f.get('mail')||'não informado'}  Telefone: ${f.get('tel')||'não informado'}${f.get('obs')?`\n\n${f.get('obs')}`:''}`:`Hello David, this is ${f.get('nome')||'...'} from ${f.get('emp')||'...'}.\nWe are interested in corporate stays at LogCentro.\nHow often: ${fr}\nPeople per trip: ${f.get('pax')}\nEmail: ${f.get('mail')||'n/a'}  Phone: ${f.get('tel')||'n/a'}${f.get('obs')?`\n\n${f.get('obs')}`:''}`;
+ share(txt,$('#ct'),$('#ca'),$('#ch'),$('#co'))});
+
+/* Curitiba */
+const CU=[
+ {id:'passeio',f:1,img:'cwb-passeio',n:'Passeio Público',t:{pt:'Na porta',en:'On the doorstep'},
+  s:{pt:'O parque mais antigo da cidade, bem em frente ao prédio.',en:'The city’s oldest park, right opposite the building.'},
+  a:{pt:'Inaugurado em 1886, é o parque mais antigo de Curitiba e o mais central. Lago com ilhas e pontes, árvores antigas e muitas aves, a poucos passos do LogCentro. Ótimo para uma caminhada cedo ou um fim de tarde tranquilo.',en:'Opened in 1886, it is Curitiba’s oldest and most central park. A lake with islands and bridges, old trees and plenty of birdlife, a few steps from LogCentro. Lovely for an early walk or a quiet late afternoon.'},
+  h:{pt:'Terça a domingo, das 6h às 20h. Fechado às segundas para manutenção.',en:'Tuesday to Sunday, 06:00 to 20:00. Closed on Mondays for maintenance.'},
+  w:{pt:'Rua Presidente Carlos Cavalcanti, Centro. Basta atravessar a rua.',en:'Rua Presidente Carlos Cavalcanti, Centro. Just cross the road.'},
+  c:['Leofloresfotografia','CC BY-SA 4.0','Portal_do_Passeio_Público_-_Curitiba.jpg']},
+ {id:'opera',f:1,img:'cwb-opera',n:'Ópera de Arame',t:{pt:'O favorito do David',en:'David’s favourite'},
+  s:{pt:'Um teatro de aço e vidro sobre um lago, cercado de mata.',en:'A steel and glass theatre over a lake, surrounded by woodland.'},
+  a:{pt:'Inaugurada em 1992 numa antiga pedreira, foi erguida em apenas 75 dias, com estrutura tubular de aço e teto transparente, projeto do arquiteto Domingos Bongestabs. Durante o dia, o projeto Vale da Música apresenta música instrumental no palco flutuante. O lugar que mais gostamos em Curitiba.',en:'Opened in 1992 in a former quarry, it went up in just 75 days, a tubular steel frame with a transparent roof designed by architect Domingos Bongestabs. During the day the Vale da Música project brings live instrumental music to the floating stage. Our favourite place in Curitiba.'},
+  h:{pt:'Todos os dias, das 10h às 18h.',en:'Every day, 10:00 to 18:00.'},
+  w:{pt:'Rua João Gava, 920, Abranches. De carro ou aplicativo; também está na rota da Linha Turismo.',en:'Rua João Gava, 920, Abranches. By car or ride app; it is also on the Linha Turismo route.'},
+  c:['Larissa Fraga','CC BY 3.0','Ópera_de_Arame_-_panoramio_(2).jpg']},
+ {id:'botanico',img:'cwb-botanico',n:'Jardim Botânico',t:{pt:'Cartão postal',en:'The postcard'},
+  s:{pt:'A estufa de vidro mais fotografada da cidade.',en:'The most photographed glasshouse in the city.'},
+  a:{pt:'O ponto turístico mais visitado de Curitiba. A estufa de metal e vidro, com cúpula de 18 metros, abriga espécies da mata atlântica e fica diante de jardins em estilo francês. Vá cedo para aproveitar com calma.',en:'Curitiba’s most visited attraction. The metal and glass greenhouse, its dome 18 metres high, holds Atlantic Forest species and looks out over French style gardens. Go early to enjoy it quietly.'},
+  h:{pt:'Todos os dias, das 6h às 19h30. A estufa fecha alguns dias por ano para limpeza; o jardim segue aberto.',en:'Every day, 06:00 to 19:30. The greenhouse closes a few days a year for cleaning; the gardens stay open.'},
+  w:{pt:'Rua Engenheiro Ostoja Roguski, 350, Jardim Botânico.',en:'Rua Engenheiro Ostoja Roguski, 350, Jardim Botânico.'},
+  c:['Rodrigo.Argenton','CC BY-SA 4.0','Estufa_principal_do_Jardim_Botânico_de_Curitiba_01.jpg']},
+ {id:'japao',img:'cwb-japao',n:'Praça do Japão',t:{pt:'Paz no centro',en:'Calm in the centre'},
+  s:{pt:'Um jardim tranquilo, difícil de imaginar no meio de uma cidade tão grande.',en:'A peaceful garden that is hard to imagine in the middle of such a big city.'},
+  a:{pt:'Homenagem aos imigrantes japoneses, com cerejeiras enviadas do Japão, lagos em estilo japonês, o Portal Japonês, a Casa de Chá e o Memorial da Imigração Japonesa.',en:'A tribute to Japanese immigrants, with cherry trees sent from Japan, Japanese style ponds, the Japanese gate, a tea house and the Japanese Immigration Memorial.'},
+  h:{pt:'A praça é aberta. O Memorial funciona de terça a domingo, das 9h às 18h.',en:'The square is open to all. The Memorial opens Tuesday to Sunday, 09:00 to 18:00.'},
+  w:{pt:'Avenida Sete de Setembro com Avenida República Argentina, Água Verde.',en:'Avenida Sete de Setembro at Avenida República Argentina, Água Verde.'},
+  c:['DAR7 e Eloy Olindo Setti','CC BY-SA 4.0','Praça_do_Japão_Curitiba_Paraná_Brasil_31_01_2015_(16).JPG']},
+ {id:'ucraniano',img:'cwb-ucraniano',n:'Memorial Ucraniano',t:{pt:'Cultura',en:'Culture'},
+  s:{pt:'Uma igreja de madeira que conta a história da imigração ucraniana.',en:'A wooden church telling the story of Ukrainian immigration.'},
+  a:{pt:'No Parque Tingui, inaugurado em 1995 para o centenário da imigração ucraniana em Curitiba. A capela é uma réplica da Igreja de São Miguel Arcanjo, da Serra do Tigre, em Mallet. Há também campanário, casa típica e uma loja de artesanato ucraniano.',en:'In Parque Tingui, opened in 1995 to mark a century of Ukrainian immigration to Curitiba. The chapel is a replica of the Church of Saint Michael the Archangel at Serra do Tigre, in Mallet. There is also a bell tower, a traditional house and a Ukrainian craft shop.'},
+  h:{pt:'Parque: todos os dias, das 6h às 20h. Memorial e loja: terça a domingo, das 10h às 18h.',en:'Park: every day, 06:00 to 20:00. Memorial and shop: Tuesday to Sunday, 10:00 to 18:00.'},
+  w:{pt:'Parque Tingui, Avenida Fredolin Wolf, São João. De carro ou aplicativo; também está na rota da Linha Turismo.',en:'Parque Tingui, Avenida Fredolin Wolf, São João. By car or ride app; it is also on the Linha Turismo route.'},
+  c:['Marinelson Almeida','CC BY 2.0','Ukrainian_temple_in_Curitiba_-_Brazil._(25213402004).jpg']},
+ {id:'largo',img:'cwb-largo',n:'Largo da Ordem',t:{pt:'Domingo',en:'Sundays'},
+  s:{pt:'O centro histórico, com a feira de artesanato de domingo.',en:'The historic quarter, with its Sunday craft market.'},
+  a:{pt:'Casarões coloridos, calçadas de pedra, igrejas antigas, bares e cafés. Aos domingos, a tradicional feira de artesanato toma conta das ruas, com comida, música e peças feitas à mão.',en:'Colourful old houses, cobbled streets, historic churches, bars and cafés. On Sundays the traditional craft market fills the streets with food, music and handmade pieces.'},
+  h:{pt:'Feira aos domingos, das 9h às 14h. O bairro pode ser visitado todos os dias.',en:'Market on Sundays, 09:00 to 14:00. The quarter is lovely to explore any day.'},
+  w:{pt:'Praça Garibaldi e Largo da Ordem, São Francisco. A pé a partir do prédio.',en:'Praça Garibaldi and Largo da Ordem, São Francisco. Within walking distance of the building.'},
+  c:['Carlos Ebert','CC BY 2.0','Largo_da_Ordem_(29538659621).jpg']}
+];
+$('#cug').innerHTML=CU.map(c=>`<button type="button" class="pl${c.f?' fav':''}" data-cu="${c.id}"><img src="img/${c.img}.jpg" alt="" loading="lazy"><span class="in"><span class="t">${B(c.t)}</span><span class="h3">${c.n}</span><span class="p">${B(c.s)}</span><span class="more">${B({pt:'Ver detalhes',en:'See details'})}</span></span></button>`).join('');
+const mo=$('#mo');let lastF=null;
+const openCU=id=>{const c=CU.find(x=>x.id==id);if(!c)return;lastF=document.activeElement;
+ $('#moi').src=`img/${c.img}.jpg`;$('#moi').alt=c.n;$('#mot').innerHTML=B(c.t);$('#mon').textContent=c.n;$('#moa').innerHTML=B(c.a);$('#moh').innerHTML=B(c.h);$('#mow').innerHTML=B(c.w);
+ $('#moc').innerHTML=`${B({pt:'Foto',en:'Photo'})}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.c[2])}">${c.c[0]}</a>, ${c.c[1]}, via Wikimedia Commons`;
+ mo.classList.add('on');document.body.style.overflow='hidden';$('#mox').focus()};
+const closeCU=()=>{mo.classList.remove('on');document.body.style.overflow='';if(lastF)lastF.focus()};
+$('#mox').onclick=closeCU;mo.addEventListener('click',e=>{if(e.target==mo)closeCU()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&mo.classList.contains('on'))closeCU()});
+$('#cug').addEventListener('click',e=>{const b=e.target.closest('[data-cu]');if(b)openCU(b.dataset.cu)});
+
+/* links */
+document.querySelectorAll('[data-book]').forEach(a=>a.href=CFG.book[a.dataset.book]);
+document.querySelectorAll('[data-checkin]').forEach(a=>a.href=CFG.checkin+a.dataset.checkin);
+/* events */
+document.addEventListener('click',e=>{
+ const q=e.target.closest('[data-x]');if(q){const id=q.dataset.x;Q[id]=Math.max(0,(Q[id]||0)+ +q.dataset.d);$('#q-'+id).textContent=Q[id];$('#x-'+id).classList.toggle('sel',Q[id]>0);sum();return}
+ const g=e.target.closest('[data-g]');if(g){const el=$('#g'+g.dataset.g);el.scrollBy({left:+g.dataset.d*el.clientWidth*.8,behavior:'smooth'})}
+});
+
+
+/* language */
+const setL=l=>{document.body.classList.toggle('en',l=='en');document.documentElement.lang=l=='en'?'en':'pt-BR';$('#lpt').classList.toggle('on',l!='en');$('#len').classList.toggle('on',l=='en');try{localStorage.setItem('lc-lang',l)}catch(_){}sum()};
+let l0='pt';try{l0=localStorage.getItem('lc-lang')||((navigator.language||'pt').startsWith('pt')?'pt':'en')}catch(_){}
+$('#lpt').onclick=()=>setL('pt');$('#len').onclick=()=>setL('en');setL(l0);
+
+/* routing */
+const views=[...document.querySelectorAll('[data-view]')].map(v=>v.dataset.view);
+const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'inicio';
+ document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view==v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+v));
+ window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
